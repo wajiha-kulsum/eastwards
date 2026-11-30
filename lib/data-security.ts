@@ -226,6 +226,10 @@ export const dataSecurity = {
     title: "Find out where you stand.",
     body: "Book a Data Security and PDPA Readiness Assessment. You will see where your sensitive data is, which gaps matter most and what to do first.",
     action: { label: "Book your assessment", href: ASSESSMENT },
+    whitepaper: {
+      label: "Download the whitepaper",
+      href: "/downloads/eastwards-data-security-whitepaper.pdf",
+    },
     // 123RF image 135362191, Standard licence
     image: {
       src: "/images/data-security-cta.jpg",

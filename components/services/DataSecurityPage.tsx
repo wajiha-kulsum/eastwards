@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { BODY, FOCUS, FramedPage, ON_TINT, PAD, TINT, TINT_HOVER, TwoTone } from "@/components/ui/framed";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { ArrowMark } from "@/components/ui/ArrowMark";
@@ -188,13 +188,26 @@ export default function DataSecurityPage() {
               <p className="mt-5 max-w-[46ch] text-pretty text-[clamp(18px,1.4vw,21px)] leading-[1.55] text-white/90">
                 {cta.body}
               </p>
-              <PrimaryButton
-                href={cta.action.href}
-                className="group mt-8 min-h-12 gap-2 px-7 text-small active:scale-[0.97]"
-              >
-                {cta.action.label}
-                <ArrowUpRight className={ARROW_NUDGE} aria-hidden="true" />
-              </PrimaryButton>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <PrimaryButton
+                  href={cta.action.href}
+                  className="group min-h-12 gap-2 px-7 text-small active:scale-[0.97]"
+                >
+                  {cta.action.label}
+                  <ArrowUpRight className={ARROW_NUDGE} aria-hidden="true" />
+                </PrimaryButton>
+                <a
+                  href={cta.whitepaper.href}
+                  download
+                  className={`group inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-small font-semibold text-band transition-[background-color,transform] duration-200 hover:bg-white/85 active:scale-[0.97] ${FOCUS}`}
+                >
+                  {cta.whitepaper.label}
+                  <Download
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
             </div>
           </div>
           <p className="mt-5 text-[14px] leading-[1.5] text-body">{trademark}</p>
