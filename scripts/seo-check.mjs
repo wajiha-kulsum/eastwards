@@ -21,6 +21,7 @@ const pages = {
   "/contact": { title: "Contact Us | Eastwards Consulting" },
   "/services": { title: "Services | Eastwards Consulting" },
   "/services/cloud-security": { title: "Cloud Security | Eastwards Consulting" },
+  "/services/data-security": { title: "Data Security | Eastwards Consulting" },
   "/careers": { title: "Careers | Eastwards Consulting" },
   "/responsibility": { title: "Responsibility | Eastwards Consulting" },
   "/privacy": { title: "Privacy Policy | Eastwards Consulting" },

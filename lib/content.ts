@@ -185,9 +185,10 @@ export const footer = {
     /* Pages that end on their own call to action, so the footer's would
        repeat it: home (HomeContactCta), careers (speaks to candidates),
        responsibility (its own CSR contact band), about (Take the Next Step),
-       AI security (ends on the Quick-Scan offer).
+       AI security (ends on the Quick-Scan offer), data security (ends on
+       its readiness assessment).
        Add a path here, never a check in FooterCta. */
-    hideOn: ["/", "/careers", "/responsibility", "/about", "/services/ai-security"],
+    hideOn: ["/", "/careers", "/responsibility", "/about", "/services/ai-security", "/services/data-security"],
   },
   // the same row on /contact, where a button to the contact page would point
   // at itself: the visitor already has the form, so this offers the inbox
@@ -1118,6 +1119,14 @@ export const servicePages: readonly ServicePageContent[] = [
         ],
       },
     ],
+  },
+  {
+    /* rendered by its own page (components/services/DataSecurityPage.tsx,
+       copy in lib/data-security.ts) */
+    slug: "data-security",
+    title: "Data Security",
+    lede: "Practical data protection for SMEs in Singapore: find, label and control sensitive data with Microsoft Purview, and get ready for the PDPA in 2027.",
+    blocks: [],
   },
   {
     /* rendered by its own page (components/services/AiSecurityPage.tsx,
