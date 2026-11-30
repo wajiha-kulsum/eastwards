@@ -45,7 +45,7 @@ export const serviceGroups: readonly ServiceGroup[] = [
     id: "secure-and-govern",
     label: "Secure and govern",
     summary:
-      "Protect applications, infrastructure and AI with security built into every layer.",
+      "Protect applications, infrastructure, data and AI with security built into every layer.",
     services: pick([
       "threat-monitoring-incident-response",
       "infrastructure-security",
@@ -53,6 +53,7 @@ export const serviceGroups: readonly ServiceGroup[] = [
       "governance-risk-and-compliance",
       "cloud-security",
       "application-security",
+      "data-security",
       "ai-security",
     ]),
   },

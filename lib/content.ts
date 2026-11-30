@@ -185,9 +185,10 @@ export const footer = {
     /* Pages that end on their own call to action, so the footer's would
        repeat it: home (HomeContactCta), careers (speaks to candidates),
        responsibility (its own CSR contact band), about (Take the Next Step),
-       AI security (ends on the Quick-Scan offer).
+       AI security (ends on the Quick-Scan offer), data security (ends on
+       its readiness assessment).
        Add a path here, never a check in FooterCta. */
-    hideOn: ["/", "/careers", "/responsibility", "/about", "/services/ai-security"],
+    hideOn: ["/", "/careers", "/responsibility", "/about", "/services/ai-security", "/services/data-security"],
   },
   // the same row on /contact, where a button to the contact page would point
   // at itself: the visitor already has the form, so this offers the inbox
@@ -483,7 +484,7 @@ export const servicePages: readonly ServicePageContent[] = [
       {
         kind: "prose",
         paragraphs: [
-          "Eastwards’ team of experts has real-world, multi-industry experience and has worked with our partners such as Amazon, Cisco, Google, and Microsoft. We provide vendor-neutral consulting services to help businesses identify and implement the security models and solutions most compatible with their digital transformation goals.",
+          "Eastwards’ team of experts has real-world, multi-industry experience and has worked with our partners such as Amazon, Cisco, and Google. We provide vendor-neutral consulting services to help businesses identify and implement the security models and solutions most compatible with their digital transformation goals.",
         ],
       },
       {
@@ -1007,9 +1008,9 @@ export const servicePages: readonly ServicePageContent[] = [
       },
       {
         kind: "prose",
-        heading: "Microsoft Solutions Partners",
+        heading: "Microsoft Cloud Security",
         paragraphs: [
-          "Eastwards is a Microsoft Solutions Partner in global security services. Eastwards provides best-in-class capability within a Microsoft solution area. Our expertise, proven methods, and creative approach aid in our clients’ cloud migration journey.",
+          "Our expertise, proven methods, and creative approach aid in our clients’ cloud migration journey.",
           "Our Microsoft Cloud Security Solutions are based on some cardinal principles: they are tech-based, focused on prevention using threat intelligence and automation, and leverage the potential of AI/ML and other latest technologies, to deliver effective outcomes at a reasonable cost. Our solutions facilitate hybrid environments, empowering our client ecosystem on a multi-cloud landscape.",
         ],
       },
@@ -1024,7 +1025,6 @@ export const servicePages: readonly ServicePageContent[] = [
         kind: "bullets",
         heading: "Benefits",
         items: [
-          "Partner with Microsoft for cloud security services",
           "Have a global perspective of the compliance state of your Azure environment with our Zero Trust security model",
           "Enhance compliance with industry standards",
           "Supports secure collaboration and remote work environments and provides flexibility in engagement models",
@@ -1119,6 +1119,14 @@ export const servicePages: readonly ServicePageContent[] = [
         ],
       },
     ],
+  },
+  {
+    /* rendered by its own page (components/services/DataSecurityPage.tsx,
+       copy in lib/data-security.ts) */
+    slug: "data-security",
+    title: "Data Security",
+    lede: "Practical data protection for SMEs in Singapore: find, label and control sensitive data with Microsoft Purview, and get ready for the PDPA in 2027.",
+    blocks: [],
   },
   {
     /* rendered by its own page (components/services/AiSecurityPage.tsx,

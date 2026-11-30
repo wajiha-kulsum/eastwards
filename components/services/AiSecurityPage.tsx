@@ -13,7 +13,6 @@ import PrimaryButton from "@/components/ui/PrimaryButton";
 import { ArrowMark } from "@/components/ui/ArrowMark";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
-import { TextAnimate } from "@/components/ui/text-animate";
 import { PillarNav } from "@/components/responsibility/PillarNav";
 import {
   AgentTrace,
@@ -21,6 +20,7 @@ import {
   LifecycleCards,
   ReportSheet,
 } from "./AiSecurityInteractive";
+import { ARROW_NUDGE, DISPLAY_H2, PhotoHero } from "./PhotoHero";
 import { JsonLd } from "@/components/SeoJsonLd";
 import { aiSecurity } from "@/lib/ai-security";
 
@@ -31,12 +31,6 @@ import { aiSecurity } from "@/lib/ai-security";
    rather than boxes, so the few panels left (the run, the Quick-Scan band,
    the report) read as objects. Blue marks what a control did and the
    actions. Copy is data in lib/ai-security.ts. */
-
-const DISPLAY_H2 =
-  "max-w-[22ch] text-balance font-display text-[clamp(30px,3.2vw,48px)] font-bold leading-[1.06] tracking-[-0.03em] text-ink";
-
-const ARROW_NUDGE =
-  "h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5";
 
 export default function AiSecurityPage() {
   const { hero, band, nav, risk, pillars, why, quickScan, faq } = aiSecurity;
@@ -49,54 +43,12 @@ export default function AiSecurityPage() {
           on it (bottom left), then the case and both actions below it, then
           the agent run across the full width */}
       <section className={`${PAD} pb-14 pt-2 lg:pt-4`}>
-        <div className="relative overflow-hidden rounded-3xl bg-ink">
-          <Image
-            src={hero.image.src}
-            alt={hero.image.alt}
-            width={hero.image.width}
-            height={hero.image.height}
-            priority
-            sizes="(min-width: 2000px) 1900px, 95vw"
-            className="about-hero-settle aspect-[4/5] h-auto w-full object-cover object-[72%_50%] sm:aspect-[3/2] lg:aspect-[12/5]"
-          />
-          {/* scrim behind the headline: from the bottom on phones, from the bottom-left corner on wide screens */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent lg:bg-gradient-to-tr lg:from-black/80 lg:via-black/25 lg:to-transparent"
-          />
-          <div className="absolute inset-x-5 bottom-6 flex flex-col items-start sm:inset-x-8 sm:bottom-8 lg:inset-x-12 lg:bottom-12 lg:right-auto">
-            <BlurFade className="reveal-fallback">
-              <ArrowMark className="h-9 w-auto text-primary sm:h-11 lg:h-14 [&_path]:fill-current" />
-            </BlurFade>
-            <h1 className="reveal-fallback mt-5 font-display text-display font-bold leading-[1.02] tracking-[-0.03em] text-white lg:mt-7 lg:text-[clamp(56px,5.4vw,104px)]">
-              <TextAnimate
-                as="span"
-                by="word"
-                animation="blurInUp"
-                startOnView={false}
-                once
-                duration={0.35}
-                delay={0.1}
-                className="block"
-              >
-                {hero.title}
-              </TextAnimate>
-              {/* the brand blue, lifted so it holds its contrast on the dark photo */}
-              <TextAnimate
-                as="span"
-                by="word"
-                animation="blurInUp"
-                startOnView={false}
-                once
-                duration={0.4}
-                delay={0.35}
-                className="block text-[color-mix(in_oklab,var(--color-primary)_62%,white)]"
-              >
-                {hero.highlight}
-              </TextAnimate>
-            </h1>
-          </div>
-        </div>
+        <PhotoHero
+          image={hero.image}
+          title={hero.title}
+          highlight={hero.highlight}
+          position="object-[72%_50%]"
+        />
 
         {/* the case and both actions on the left, the frameworks we map to on the right */}
         <BlurFade

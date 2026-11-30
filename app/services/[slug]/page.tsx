@@ -2,11 +2,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServicePage from "@/components/services/ServicePage";
 import AiSecurityPage from "@/components/services/AiSecurityPage";
+import DataSecurityPage from "@/components/services/DataSecurityPage";
 import { JsonLd } from "@/components/SeoJsonLd";
 import { features, servicePages } from "@/lib/content";
 import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const services = servicePages;
+
+// services with a page of their own; the rest share ServicePage
+const OWN_PAGE: Record<string, () => React.ReactNode> = {
+  "ai-security": AiSecurityPage,
+  "data-security": DataSecurityPage,
+};
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -34,6 +41,7 @@ export default async function ServiceRoute({
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
+  const OwnPage = OWN_PAGE[service.slug];
   return (
     <>
       <JsonLd
@@ -46,7 +54,7 @@ export default async function ServiceRoute({
           provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         }}
       />
-      {service.slug === "ai-security" ? <AiSecurityPage /> : <ServicePage service={service} />}
+      {OwnPage ? <OwnPage /> : <ServicePage service={service} />}
     </>
   );
 }

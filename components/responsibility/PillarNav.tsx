@@ -28,21 +28,22 @@ export function PillarNav({
   const rail = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
-    const visible = new Map<string, boolean>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) visible.set(entry.target.id, entry.isIntersecting);
-        const first = items.find((item) => visible.get(item.id));
-        if (first) setActive(first.id);
-      },
-      // a reading band across the upper middle of the viewport
-      { rootMargin: "-30% 0px -60% 0px" }
-    );
-    for (const item of items) {
-      const section = document.getElementById(item.id);
-      if (section) observer.observe(section);
-    }
-    return () => observer.disconnect();
+    // the last section past the upper third is the one being read: measured on
+    // scroll, because an observer misses sections a jump or the End key skips
+    const read = () => {
+      const passed = items.filter((item) => {
+        const section = document.getElementById(item.id);
+        return section && section.getBoundingClientRect().top <= window.innerHeight * 0.3;
+      });
+      setActive((passed.at(-1) ?? items[0])?.id);
+    };
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+    };
   }, [items]);
 
   // On narrow screens the bar scrolls sideways: keep the current pillar in
