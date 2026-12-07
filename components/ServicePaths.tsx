@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { serviceGroups } from "@/lib/service-groups";
+import { TwoToneWords } from "@/components/ui/Words";
+import { reveal } from "@/lib/reveal";
 
 /* One component, two densities: the home band reads each path in a glance,
    the services index opens every path into its service rows. Grouping comes
@@ -17,9 +19,10 @@ export function ServicePathsHome() {
   return (
     <div>
       <div className="grid grid-cols-1 border-l border-t border-line sm:grid-cols-3">
-        {serviceGroups.map((group) => (
+        {serviceGroups.map((group, i) => (
           <div
             key={group.id}
+            {...reveal(i, 80)}
             className="flex min-w-0 flex-col border-b border-r border-line bg-page p-5 transition-colors duration-200 hover:bg-surface sm:p-6 lg:p-7"
           >
             <h3 className="text-lead font-semibold leading-tight tracking-[-0.02em] text-ink">
@@ -86,21 +89,24 @@ export function ServicePathsIndex() {
             <div>
               <h2
                 id={`${group.id}-title`}
+                data-words="view"
                 className="text-lead font-semibold tracking-[-0.02em] text-ink"
               >
-                {group.label}
+                <TwoToneWords lead={group.label} />
               </h2>
-              <p className="mt-2 max-w-[360px] text-small leading-[1.6] text-body">
-                {group.summary}
-              </p>
-              <p className="mt-4 text-small text-body">
-                {group.services.length} services
-              </p>
+              <div {...reveal(2)}>
+                <p className="mt-2 max-w-[360px] text-small leading-[1.6] text-body">
+                  {group.summary}
+                </p>
+                <p className="mt-4 text-small text-body">
+                  {group.services.length} services
+                </p>
+              </div>
             </div>
 
             <ul className="border-t border-line">
-              {group.services.map((service) => (
-                <li key={service.slug}>
+              {group.services.map((service, i) => (
+                <li key={service.slug} {...reveal(i + 1, 40)}>
                   <Link
                     href={`/services/${service.slug}`}
                     className="group -mx-4 grid min-w-0 grid-cols-1 gap-1 border-b border-line px-4 py-5 transition-colors hover:bg-surface focus-visible:rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:-mx-5 sm:grid-cols-[minmax(180px,240px)_minmax(0,1fr)_24px] sm:items-baseline sm:gap-6 sm:px-5"

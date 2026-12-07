@@ -1,6 +1,8 @@
 import ServiceHero from "@/components/services/ServiceHero";
 import { LABEL_CHIP } from "@/components/services/label-chip";
 import { InkText } from "@/components/ui/InkText";
+import { TwoToneWords } from "@/components/ui/Words";
+import { reveal } from "@/lib/reveal";
 import type { ServiceBlock, ServicePageContent } from "@/lib/content";
 import { LANE } from "@/components/ui/lane";
 
@@ -23,7 +25,11 @@ const HEADING_STYLE =
   "max-w-[720px] text-lead font-medium tracking-[-0.02em] text-ink";
 
 function SectionHeading({ heading }: { heading?: string }) {
-  return heading ? <h2 className={HEADING_STYLE}>{heading}</h2> : null;
+  return heading ? (
+    <h2 data-words="view" className={HEADING_STYLE}>
+      <TwoToneWords lead={heading} />
+    </h2>
+  ) : null;
 }
 
 function Prose({ block }: { block: ProseBlock }) {
@@ -91,9 +97,10 @@ function Cards({ block }: { block: CardsBlock }) {
           block.heading ? "mt-6" : ""
         } ${CARDS_COL_CLASS[cols as 2 | 3 | 4]}`}
       >
-        {block.items.map((item) => (
+        {block.items.map((item, i) => (
           <div
             key={item.title}
+            {...reveal(i)}
             className="border-b border-r border-line p-6 transition-colors hover:border-line-strong sm:p-8"
           >
             {item.n ? <span className={LABEL_CHIP}>{item.n}</span> : null}

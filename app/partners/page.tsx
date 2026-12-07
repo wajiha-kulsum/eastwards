@@ -3,7 +3,9 @@ import Image from "next/image";
 import DotHero from "@/components/DotHero";
 import DirectChannels from "@/components/DirectChannels";
 import PageShell from "@/components/ui/PageShell";
+import { TwoToneWords } from "@/components/ui/Words";
 import { partners } from "@/lib/content";
+import { reveal } from "@/lib/reveal";
 import { pageMetadata } from "@/lib/seo";
 
 /* Replicates the "MacBook Pro 16\" - 12" Paper artboard for the partnership
@@ -25,12 +27,12 @@ export default function PartnersPage() {
       {/* Split intro: muted statement left, relationship copy right.
           Paper: statement 60px y461, body 35px/775px y441. */}
       <section className="mt-14 md:grid md:grid-cols-2 md:gap-8">
-        <div>
+        <div {...reveal(0)}>
           <p className="whitespace-pre-line font-display text-lead font-medium tracking-[-0.02em] text-ink">
             {partners.statement}
           </p>
         </div>
-        <p className="mt-8 text-small leading-[1.6] text-body md:mt-6">
+        <p {...reveal(2)} className="mt-8 text-small leading-[1.6] text-body md:mt-6">
           {partners.statementBody}
         </p>
       </section>
@@ -38,8 +40,8 @@ export default function PartnersPage() {
       {/* Why team up: three blue cards over a gradient strip. Paper: strip
           y920-1132, cards 425x383 r30 from y962, numbers 100px #4062E0. */}
       <section className="mt-16 sm:mt-20">
-        <h2 className="font-display text-title font-semibold tracking-[-0.02em] text-ink">
-          {partners.why.title}
+        <h2 data-words="view" className="font-display text-title font-semibold tracking-[-0.02em] text-ink">
+          <TwoToneWords lead={partners.why.title} />
         </h2>
 
         <div className="relative mt-10">
@@ -58,6 +60,7 @@ export default function PartnersPage() {
             {partners.why.advantages.map((advantage, index) => (
               <article
                 key={advantage.title}
+                {...reveal(index, 80)}
                 className="relative flex min-h-[300px] flex-col overflow-hidden rounded-[30px] bg-[#496EFD] p-6 text-white lg:h-[350px]"
               >
                 {/* masked polygon near a corner, one per card, never

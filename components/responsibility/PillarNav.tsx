@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { onScrollFrame } from "@/lib/motion";
 
 /* Sticky pillar bar: once the visitor is past the overview it stays under
    the site header and marks the pillar being read, so it is always clear
@@ -27,24 +28,20 @@ export function PillarNav({
   const [active, setActive] = useState(items[0]?.id);
   const rail = useRef<HTMLOListElement>(null);
 
-  useEffect(() => {
-    // the last section past the upper third is the one being read: measured on
-    // scroll, because an observer misses sections a jump or the End key skips
-    const read = () => {
-      const passed = items.filter((item) => {
-        const section = document.getElementById(item.id);
-        return section && section.getBoundingClientRect().top <= window.innerHeight * 0.3;
-      });
-      setActive((passed.at(-1) ?? items[0])?.id);
-    };
-    read();
-    window.addEventListener("scroll", read, { passive: true });
-    window.addEventListener("resize", read);
-    return () => {
-      window.removeEventListener("scroll", read);
-      window.removeEventListener("resize", read);
-    };
-  }, [items]);
+  // the last section past the upper third is the one being read: measured on
+  // the shared scroll frame, because an observer misses sections a jump or
+  // the End key skips
+  useEffect(
+    () =>
+      onScrollFrame(() => {
+        const passed = items.filter((item) => {
+          const section = document.getElementById(item.id);
+          return section && section.getBoundingClientRect().top <= window.innerHeight * 0.3;
+        });
+        return () => setActive((passed.at(-1) ?? items[0])?.id);
+      }),
+    [items],
+  );
 
   // On narrow screens the bar scrolls sideways: keep the current pillar in
   // view by scrolling the bar only, never the page

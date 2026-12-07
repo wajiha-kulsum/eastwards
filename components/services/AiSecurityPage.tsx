@@ -10,6 +10,7 @@ import {
   TwoTone,
 } from "@/components/ui/framed";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { TwoToneWords } from "@/components/ui/Words";
 import { ArrowMark } from "@/components/ui/ArrowMark";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
@@ -23,6 +24,7 @@ import {
 import { ARROW_NUDGE, DISPLAY_H2, PhotoHero } from "./PhotoHero";
 import { JsonLd } from "@/components/SeoJsonLd";
 import { aiSecurity } from "@/lib/ai-security";
+import { reveal } from "@/lib/reveal";
 
 /* /services/ai-security, on the frame Careers and Responsibility share. One
    orchestrated entrance (the hero) and otherwise motion only where it
@@ -52,8 +54,8 @@ export default function AiSecurityPage() {
 
         {/* the case and both actions on the left, the frameworks we map to on the right */}
         <BlurFade
-          delay={0.45}
-          className="reveal-fallback mt-8 grid gap-6 sm:mt-10 lg:grid-cols-12 lg:items-end lg:gap-10"
+          delay={0.9}
+          className="mt-8 grid gap-6 sm:mt-10 lg:grid-cols-12 lg:items-end lg:gap-10"
         >
           <div className="lg:col-span-7">
             <p className="max-w-[56ch] text-pretty text-[clamp(18px,1.5vw,22px)] leading-[1.55] text-ink">
@@ -84,10 +86,8 @@ export default function AiSecurityPage() {
           </p>
         </BlurFade>
         <BlurFade
-          delay={0.3}
-          direction="up"
-          offset={14}
-          className="reveal-fallback mt-10 lg:mt-12"
+          inView
+          className="mt-10 lg:mt-12"
         >
           <AgentTrace />
         </BlurFade>
@@ -98,7 +98,7 @@ export default function AiSecurityPage() {
         aria-labelledby="band-heading"
         className={`grid items-center gap-8 ${PAD} pb-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14`}
       >
-        <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl bg-line-strong lg:aspect-[16/9]">
+        <div {...reveal(1)} className="group relative aspect-[16/10] overflow-hidden rounded-3xl bg-line-strong lg:aspect-[16/9]">
           <Image
             src={band.image.src}
             alt={band.image.alt}
@@ -108,10 +108,10 @@ export default function AiSecurityPage() {
           />
         </div>
         <div>
-          <h2 id="band-heading" className={DISPLAY_H2}>
-            {band.statement}
+          <h2 id="band-heading" data-words="view" className={DISPLAY_H2}>
+            <TwoToneWords lead={band.statement} />
           </h2>
-          <p className={`mt-5 max-w-[46ch] ${BODY}`}>{band.body}</p>
+          <p {...reveal(3)} className={`mt-5 max-w-[46ch] ${BODY}`}>{band.body}</p>
         </div>
       </section>
 
@@ -125,9 +125,8 @@ export default function AiSecurityPage() {
           className={`scroll-mt-12 ${PAD} py-12 sm:py-16`}
         >
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
-            <h2 id="risk-heading" className={DISPLAY_H2}>
-              {risk.lead}
-              <span className="text-body"> {risk.rest}</span>
+            <h2 id="risk-heading" data-words="view" className={DISPLAY_H2}>
+              <TwoToneWords lead={risk.lead} rest={risk.rest} />
             </h2>
             <div className="lg:pt-2">
               {risk.paragraphs.map((paragraph) => (
@@ -189,15 +188,14 @@ export default function AiSecurityPage() {
             </p>
           </div>
           <div className="lg:py-4">
-            <h2 id="why-heading" className={DISPLAY_H2}>
-              {why.lead}
-              <span className="text-body"> {why.rest}</span>
+            <h2 id="why-heading" data-words="view" className={DISPLAY_H2}>
+              <TwoToneWords lead={why.lead} rest={why.rest} />
             </h2>
             <p className={`mt-5 max-w-[56ch] ${BODY}`}>{why.body}</p>
             <ul className="mt-9 grid gap-7">
-              {why.items.map((item) => (
-                <li key={item.title} className="group flex gap-4">
-                  <ArrowMark className="mt-1 h-5 w-auto shrink-0 text-primary transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
+              {why.items.map((item, i) => (
+                <li key={item.title} {...reveal(i)} className="group flex gap-4">
+                  <ArrowMark className="mt-1 h-5 w-auto shrink-0 text-primary transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
                   <div>
                     <h3 className="text-small font-semibold text-ink">
                       {item.title}
@@ -231,11 +229,12 @@ export default function AiSecurityPage() {
           <div>
             <h2
               id="quick-scan-heading"
+              data-words="view"
               className={`${DISPLAY_H2} lg:text-[clamp(30px,2.8vw,48px)]`}
             >
-              {quickScan.title}
+              <TwoToneWords lead={quickScan.title} />
             </h2>
-            <p className={`mt-3 max-w-[46ch] ${BODY}`}>{quickScan.body}</p>
+            <p {...reveal(3)} className={`mt-3 max-w-[46ch] ${BODY}`}>{quickScan.body}</p>
             <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-3">
               {quickScan.facts.map((fact) => (
                 <div key={fact.label}>
@@ -250,8 +249,8 @@ export default function AiSecurityPage() {
               {quickScan.deliverablesLabel}
             </h3>
             <ul className="mt-2.5 grid gap-1.5">
-              {quickScan.deliverables.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
+              {quickScan.deliverables.map((item, i) => (
+                <li key={item} {...reveal(i)} className="flex items-start gap-2.5">
                   <span
                     aria-hidden="true"
                     className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white"
@@ -306,9 +305,8 @@ export default function AiSecurityPage() {
             }}
           />
           <div className="lg:sticky lg:top-40 lg:self-start">
-            <h2 id="faq-heading" className={DISPLAY_H2}>
-              {faq.lead}
-              <span className="text-body"> {faq.rest}</span>
+            <h2 id="faq-heading" data-words="view" className={DISPLAY_H2}>
+              <TwoToneWords lead={faq.lead} rest={faq.rest} />
             </h2>
             <PrimaryButton
               href={faq.cta.href}

@@ -1,9 +1,18 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Globe, Mail, Phone } from "lucide-react";
 import PageShell from "@/components/ui/PageShell";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { DotMap } from "@/components/contact/DotMap";
+import { TwoToneWords } from "@/components/ui/Words";
 import { contact } from "@/lib/content";
+import { reveal } from "@/lib/reveal";
+
+/* Plays as the page opens, after `ms`: the contact page's opening moment */
+const atLoad = (ms: number) => ({
+  "data-reveal": "load",
+  style: { "--reveal-delay": `${ms}ms` } as CSSProperties,
+});
 
 /* Contact page, laid out wide (after entersoftsecurity.com/contact): the
    first screen is the heading, intro, next steps and direct lines on the
@@ -26,22 +35,24 @@ export function ContactPage() {
         <div className="lg:col-start-1 lg:row-start-1">
           <h1
             id="contact-heading"
+            data-words="load"
+            style={{ "--reveal-delay": "100ms" } as CSSProperties}
             className="max-w-[16ch] text-balance font-display text-title font-bold leading-[1.05] tracking-[-0.03em] text-ink"
           >
-            {intro.title}
+            <TwoToneWords lead={intro.title} />
           </h1>
-          {intro.body.map((paragraph) => (
-            <p key={paragraph.slice(0, 24)} className="mt-4 max-w-[60ch] text-pretty text-small leading-[1.6] text-body">
+          {intro.body.map((paragraph, i) => (
+            <p key={paragraph.slice(0, 24)} {...atLoad(450 + i * 80)} className="mt-4 max-w-[60ch] text-pretty text-small leading-[1.6] text-body">
               {paragraph}
             </p>
           ))}
         </div>
 
-        <div id="contact-form" className="min-w-0 scroll-mt-24 lg:col-start-2 lg:row-span-3 lg:row-start-1">
+        <div id="contact-form" {...atLoad(300)} className="min-w-0 scroll-mt-24 lg:col-start-2 lg:row-span-3 lg:row-start-1">
           <ContactForm />
         </div>
 
-        <div className="rounded-3xl bg-primary p-6 text-white sm:p-7 lg:col-start-1 lg:row-start-2">
+        <div {...atLoad(600)} className="rounded-3xl bg-primary p-6 text-white sm:p-7 lg:col-start-1 lg:row-start-2">
           <h2 className="text-small font-semibold">{next.title}</h2>
           {/* one row from 640, the steps read left to right */}
           <ol className="mt-5 grid gap-5 sm:grid-cols-3 sm:gap-4">
@@ -63,7 +74,7 @@ export function ContactPage() {
         </div>
 
         {/* Direct lines, for visitors who'd rather not use the form */}
-        <div className="lg:col-start-1 lg:row-start-3">
+        <div {...atLoad(700)} className="lg:col-start-1 lg:row-start-3">
           <h2 className="text-small font-semibold text-ink">{ways.label}</h2>
           <dl className="mt-3 divide-y divide-line border-y border-line text-small">
             <div className="flex items-center gap-4 py-3">
@@ -114,7 +125,7 @@ export function ContactPage() {
       <section id="teams" aria-labelledby="teams-heading" className="mt-14 rounded-3xl bg-band p-6 text-small text-white sm:mt-16 sm:p-8 lg:p-10 dark:ring-1 dark:ring-inset dark:ring-line">
         {/* side by side from 1280, below that the directory needs the full width */}
         <div className="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] xl:items-center xl:gap-16">
-          <div>
+          <div {...reveal(0)}>
             <h2 id="teams-heading" className="text-lead font-medium tracking-[-0.02em]">
               {directChannels.title}
             </h2>
@@ -136,7 +147,7 @@ export function ContactPage() {
             </dl>
           </div>
 
-          <div className="w-full max-w-[560px] xl:max-w-none">
+          <div {...reveal(2)} className="w-full max-w-[560px] xl:max-w-none">
             <DotMap label={location.mapLabel} />
           </div>
         </div>
@@ -144,7 +155,7 @@ export function ContactPage() {
         {/* headquarters runs the full width, under both columns, and opens
             with a photo of the district the office is in. Stacked on phones,
             photo beside the details from 768, one row from 1280. */}
-        <div id="headquarters" className="mt-10 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 md:grid-cols-[240px_minmax(0,1fr)] md:items-center md:gap-x-10">
+        <div id="headquarters" {...reveal(0)} className="mt-10 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 md:grid-cols-[240px_minmax(0,1fr)] md:items-center md:gap-x-10">
           {/* placeholder tone sampled from the photo */}
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white/10">
             <Image src={location.photo.src} alt={location.photo.alt} fill sizes="(min-width: 768px) 240px, 100vw" className="object-cover" />

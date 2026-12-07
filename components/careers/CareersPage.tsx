@@ -69,7 +69,7 @@ export default function CareersPage() {
           (it lights up under the cursor); the headline rises word by word */}
       <section className={`relative flex flex-col overflow-hidden ${PAD} pb-10 lg:min-h-[720px] lg:pb-20`}>
         <div className="relative z-10 max-w-[760px]">
-          <h1 className="reveal-fallback text-balance font-display text-display font-bold leading-[1.02] tracking-[-0.03em] text-ink">
+          <h1 className="text-balance font-display text-display font-bold leading-[1.02] tracking-[-0.03em] text-ink">
             <TextAnimate as="span" by="word" animation="blurInUp" startOnView={false} once duration={0.4} delay={0.05}>
               {hero.title}
             </TextAnimate>{" "}
@@ -77,7 +77,7 @@ export default function CareersPage() {
               {hero.highlight}
             </TextAnimate>
           </h1>
-          <BlurFade delay={0.6} className="reveal-fallback">
+          <BlurFade delay={0.6}>
             <p className="mt-7 max-w-[54ch] text-pretty text-small leading-[1.7] text-body">{hero.lede}</p>
             {/* the two actions as a pair: one filled, one on the soft tint, same height */}
             <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -190,9 +190,9 @@ export default function CareersPage() {
               <li key={item.title}>
                 <BlurFade inView delay={0.05 * i} className="h-full">
                   <div
-                    className={`group grid h-full gap-6 rounded-3xl p-6 transition-[background-color,transform] duration-300 ease-out motion-safe:hover:-translate-y-0.5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-8 sm:p-8 ${TINT} ${TINT_HOVER}`}
+                    className={`group grid h-full gap-6 rounded-3xl p-6 transition-[background-color,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-8 sm:p-8 ${TINT} ${TINT_HOVER}`}
                   >
-                    <div className="grid h-40 w-40 shrink-0 place-items-center rounded-2xl bg-page transition-[background-color] duration-500 ease-out group-hover:bg-[color-mix(in_oklab,var(--color-primary)_6%,var(--color-page))] sm:h-44 sm:w-44">
+                    <div className="grid h-40 w-40 shrink-0 place-items-center rounded-2xl bg-page transition-[background-color] duration-200 ease-out group-hover:bg-[color-mix(in_oklab,var(--color-primary)_6%,var(--color-page))] sm:h-44 sm:w-44">
                       <Wireframe3D shape={item.icon} className="h-full w-full" />
                     </div>
                     <div>
@@ -219,7 +219,7 @@ export default function CareersPage() {
             <li key={value.title}>
               <BlurFade inView delay={i * 0.08} className="h-full">
                 <div
-                  className={`group h-full overflow-hidden rounded-3xl transition-[background-color,transform] duration-300 ease-out motion-safe:hover:-translate-y-0.5 ${TINT} ${TINT_HOVER}`}
+                  className={`group h-full overflow-hidden rounded-3xl transition-[background-color,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5 ${TINT} ${TINT_HOVER}`}
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
@@ -227,11 +227,11 @@ export default function CareersPage() {
                       alt={value.image.alt}
                       fill
                       sizes="(min-width: 768px) 32vw, calc(100vw - 48px)"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="p-6 sm:p-8">
-                  <ArrowMark className="h-6 w-auto text-primary transition-transform duration-300 ease-out group-hover:translate-x-1" />
+                  <ArrowMark className="h-6 w-auto text-primary transition-transform duration-200 ease-out group-hover:translate-x-1" />
                   <h3 className="mt-5 text-small font-semibold text-ink">{value.title}</h3>
                   <p className={`mt-2 ${BODY}`}>{value.body}</p>
                   </div>
@@ -371,7 +371,7 @@ export default function CareersPage() {
                 <a
                   href={href}
                   {...(isEmail ? {} : { target: "_blank", rel: "noreferrer" })}
-                  className={`group flex h-full flex-col rounded-2xl p-6 transition-[background-color,transform] duration-300 ease-out motion-safe:hover:-translate-y-0.5 ${TINT} ${TINT_HOVER} ${FOCUS}`}
+                  className={`group flex h-full flex-col rounded-2xl p-6 transition-[background-color,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5 ${TINT} ${TINT_HOVER} ${FOCUS}`}
                 >
                   <span className="flex items-center justify-between text-ink">
                     <Icon className="h-5 w-5" aria-hidden="true" />

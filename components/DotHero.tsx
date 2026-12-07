@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type Ref, type RefObject } from "react";
+import { useEffect, useRef, type CSSProperties, type Ref, type RefObject } from "react";
 import DotField from "@/components/ui/DotField";
 import TextBlur from "@/components/ui/TextBlur";
+import { Words } from "@/components/ui/Words";
 
 /* The dot-field hero shared by Partners and About. Geometry is locked
    so switching pages feels consistent: the dot field (DotField) runs behind
@@ -26,6 +27,9 @@ export function DotMark({ markRef }: { markRef: Ref<HTMLDivElement> }) {
     <div
       ref={markRef}
       aria-hidden="true"
+      /* fades only: a moving mark would be measured mid-flight by the snap */
+      data-reveal="load"
+      style={{ "--reveal-delay": "450ms", "--reveal-y": "0px" } as CSSProperties}
       className="pointer-events-none relative hidden shrink-0 align-middle ml-[4px] sm:inline-grid grid grid-cols-[repeat(4,10px)] grid-rows-[repeat(7,10px)]"
     >
       {Array.from({ length: 28 }).map((_, i) => {
@@ -103,15 +107,28 @@ export default function DotHero({ title, lede }: { title: string; lede: string }
 
   return (
     <section className="relative flex min-h-[160px] flex-col overflow-hidden sm:min-h-[190px] lg:min-h-[210px]">
-      <DotField className="bottom-[12px] top-[22px]" fieldRef={fieldRef} />
+      {/* The opening moment: the field is drawn in eastward, the title rises
+          word by word and the mark arrives last */}
+      <div aria-hidden="true" className="hero-wipe absolute inset-0">
+        <DotField className="bottom-[12px] top-[22px]" fieldRef={fieldRef} />
+      </div>
 
       <div className="relative z-10 py-1">
-        <h1 className="font-display text-display font-bold uppercase leading-none tracking-[-0.03em] text-ink">
-          <TextBlur spanRef={chipRef}>{title}</TextBlur>
+        <h1
+          data-words="load"
+          style={{ "--reveal-delay": "250ms" } as CSSProperties}
+          className="font-display text-display font-bold uppercase leading-none tracking-[-0.03em] text-ink"
+        >
+          <span className="sr-only">{title}</span>
+          <TextBlur spanRef={chipRef}><Words text={title} /></TextBlur>
           {/* Mobile: the solid logo triangle beside the title, sized to the
               title's own text (em) with a page-bg chip so no field dots show
               behind it; desktop keeps the lattice mark (DotMark). */}
-          <span className="inline-flex items-center bg-page px-[3px] sm:hidden">
+          <span
+            data-reveal="load"
+            style={{ "--reveal-delay": "450ms", "--reveal-x": "-24px", "--reveal-y": "0px" } as CSSProperties}
+            className="inline-flex items-center bg-page px-[3px] sm:hidden"
+          >
             <svg aria-hidden="true" viewBox="0 0 27 32" className="h-[0.79em] w-[0.67em]" fill="none">
               <path d="M27 15.5884L0 31.1768L0 -7.82013e-05L27 15.5884Z" fill="#236FFB" />
             </svg>
@@ -122,7 +139,11 @@ export default function DotHero({ title, lede }: { title: string; lede: string }
 
       {/* Supporting copy - pinned to bottom right across all sub-pages */}
       <div className="relative z-10 mt-auto flex justify-end pb-2">
-        <p className="max-w-[420px] text-right text-small font-normal text-body">
+        <p
+          data-reveal="load"
+          style={{ "--reveal-delay": "600ms" } as CSSProperties}
+          className="max-w-[420px] text-right text-small font-normal text-body"
+        >
           <TextBlur>{lede}</TextBlur>
         </p>
       </div>

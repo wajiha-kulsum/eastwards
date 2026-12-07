@@ -18,6 +18,9 @@ import { LegalToc } from "@/components/legal/LegalToc";
 import { RichText } from "@/components/legal/RichText";
 import { legalDocs, type LegalBlock, type LegalDoc, type LegalIcon, type LegalListItem } from "@/lib/legal";
 import { LANE } from "@/components/ui/lane";
+import { TwoToneWords } from "@/components/ui/Words";
+import { reveal } from "@/lib/reveal";
+import type { CSSProperties } from "react";
 
 /* One layout for Terms, Privacy and Cookies. Top to bottom: the hero card
    (title, intro, photo), three "at a glance" cards, then the document beside
@@ -246,11 +249,21 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
           />
           <div className="relative grid items-center gap-8 px-6 py-6 sm:px-10 sm:py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12 lg:px-14 lg:py-14">
             <div>
-              <h1 className="text-balance font-display text-display font-bold uppercase leading-[0.95] tracking-[-0.03em] text-ink">
-                {doc.title}
+              {/* The opening moment: the title rises word by word while the
+                  photo is drawn in eastward */}
+              <h1
+                data-words="load"
+                style={{ "--reveal-delay": "150ms" } as CSSProperties}
+                className="text-balance font-display text-display font-bold uppercase leading-[0.95] tracking-[-0.03em] text-ink"
+              >
+                <TwoToneWords lead={doc.title} />
               </h1>
-              {doc.intro.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)} className="mt-6 max-w-[62ch] text-pretty text-small leading-[1.7] text-body">
+              {doc.intro.map((paragraph, i) => (
+                <p
+                  key={paragraph.slice(0, 24)}
+                  data-reveal="load"
+                  style={{ "--reveal-delay": `${450 + i * 80}ms` } as CSSProperties}
+                  className="mt-6 max-w-[62ch] text-pretty text-small leading-[1.7] text-body">
                   <RichText text={paragraph} />
                 </p>
               ))}
@@ -263,7 +276,7 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
                 fill
                 priority
                 sizes="(min-width: 1024px) 40vw, calc(100vw - 48px)"
-                className="object-cover"
+                className="hero-photo object-cover"
               />
               <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/10" />
             </div>
@@ -276,10 +289,10 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
             At a glance
           </h2>
           <ul className="mt-4 grid grid-cols-1 border-l border-t border-line sm:grid-cols-3">
-            {doc.highlights.map((highlight) => {
+            {doc.highlights.map((highlight, i) => {
               const Icon = ICONS[highlight.icon];
               return (
-                <li key={highlight.title} className="border-b border-r border-line p-5 sm:p-6">
+                <li key={highlight.title} {...reveal(i, 80)} className="border-b border-r border-line p-5 sm:p-6">
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/10 text-link">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
@@ -301,6 +314,7 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
             {doc.sections.map((section, i) => (
               <section
                 key={section.id}
+                {...reveal()}
                 id={section.id}
                 aria-labelledby={`${section.id}-heading`}
                 className="scroll-mt-28 border-t border-line pt-8 first:border-t-0 first:pt-0"
@@ -332,8 +346,8 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
                 Related policies
               </h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {related.map((other) => (
-                  <li key={other.path}>
+                {related.map((other, i) => (
+                  <li key={other.path} {...reveal(i)}>
                     <Link
                       href={other.path}
                       className="group flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-line bg-card px-5 py-4 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

@@ -17,6 +17,7 @@ import {
 import { contact, nav } from "@/lib/content";
 import { serviceLinks } from "@/lib/service-groups";
 import { cn } from "@/lib/utils";
+import { onScrollFrame } from "@/lib/motion";
 
 /* Header: logo, then (from 1024) the Services menu and the page links, then
    the theme switch and the one solid Contact Us pill. Below 1024 a menu
@@ -32,16 +33,13 @@ const isCurrent = (pathname: string, href: string) =>
 // Logo lockup: a little larger at the top of the page, back to normal once
 // the page scrolls (transform only, nothing reflows); the hairline under the
 // bar appears at the same moment
-const subscribeScroll = (onChange: () => void) => {
-  window.addEventListener("scroll", onChange, { passive: true });
-  return () => window.removeEventListener("scroll", onChange);
-};
+const subscribeScroll = (onChange: () => void) => onScrollFrame(onChange);
 const readScrolled = () => window.scrollY > 10;
 const serverScrolled = () => false;
 
 const logoScale = (scrolled: boolean) =>
   cn(
-    "origin-left text-ink transition-transform duration-200 ease-out",
+    "origin-left text-ink transition-transform duration-500 ease-out",
     scrolled ? "scale-100" : "scale-[1.25]"
   );
 
@@ -86,7 +84,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
                 <NavigationMenuLink
                   asChild
                   active={isCurrent(pathname, link.href)}
-                  className="justify-between gap-6 rounded-[10px] px-3 py-1.5 text-small text-ink transition-colors duration-150 in-data-[slot=navigation-menu-content]:rounded-[10px] hover:bg-surface hover:text-link focus:bg-surface data-active:bg-transparent data-active:font-medium data-active:text-link"
+                  className="justify-between gap-6 rounded-[10px] px-3 py-1.5 text-small text-ink transition-colors duration-200 in-data-[slot=navigation-menu-content]:rounded-[10px] hover:bg-surface hover:text-link focus:bg-surface data-active:bg-transparent data-active:font-medium data-active:text-link"
                 >
                   <Link href={link.href}>
                     {link.label}
@@ -157,10 +155,10 @@ function AboutMenu({ pathname }: { pathname: string }) {
               <NavigationMenuLink
                 asChild
                 active={isCurrent(pathname, item.href)}
-                className="group/about block rounded-[10px] px-3 py-2.5 text-small transition-colors duration-150 in-data-[slot=navigation-menu-content]:rounded-[10px] hover:bg-surface focus:bg-surface data-active:bg-transparent"
+                className="group/about block rounded-[10px] px-3 py-2.5 text-small transition-colors duration-200 in-data-[slot=navigation-menu-content]:rounded-[10px] hover:bg-surface focus:bg-surface data-active:bg-transparent"
               >
                 <Link href={item.href}>
-                  <span className="block font-medium text-ink transition-colors duration-150 group-hover/about:text-link group-data-active/about:text-link">
+                  <span className="block font-medium text-ink transition-colors duration-200 group-hover/about:text-link group-data-active/about:text-link">
                     {item.label}
                   </span>
                 </Link>

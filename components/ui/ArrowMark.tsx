@@ -9,7 +9,7 @@ export function ArrowMark({ className }: { className?: string }) {
         stroke="currentColor"
         strokeWidth="2.5"
         strokeLinejoin="round"
-        className="fill-transparent transition-[fill] duration-300 ease-out group-hover:fill-current"
+        className="fill-transparent transition-[fill] duration-200 ease-out group-hover:fill-current"
       />
     </svg>
   );

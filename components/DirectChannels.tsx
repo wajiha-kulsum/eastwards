@@ -1,5 +1,7 @@
 import { MailIcon } from "@/components/ui/icons";
+import { TwoToneWords } from "@/components/ui/Words";
 import { contact } from "@/lib/content";
+import { reveal } from "@/lib/reveal";
 
 /* Direct Channels band shared by the Partnership and Contact
    artboards: heading, one-line intro, then the department inboxes. Default
@@ -23,11 +25,11 @@ export default function DirectChannels({
 }) {
   const heading = (
     <>
-      <h2 className="font-display text-lead font-medium tracking-[-0.02em] text-ink">
-        {title}
+      <h2 data-words="view" className="font-display text-lead font-medium tracking-[-0.02em] text-ink">
+        <TwoToneWords lead={title} />
       </h2>
       {hideIntro ? null : (
-        <p className="mt-3 text-small text-body">
+        <p {...reveal(2)} className="mt-3 text-small text-body">
           {subtitle}
         </p>
       )}
@@ -40,9 +42,10 @@ export default function DirectChannels({
         {heading}
 
         <ul className="mt-8 border-t border-dashed border-line-strong">
-          {channels.map((channel) => (
+          {channels.map((channel, i) => (
             <li
               key={channel.department}
+              {...reveal(i, 40)}
               className="border-b border-dashed border-line-strong"
             >
               {/* The whole row is the mail link: bigger target than the
@@ -72,8 +75,8 @@ export default function DirectChannels({
 
       <div className="mt-8 rounded-[10px] border border-line bg-surface lg:h-[150px]">
         <div className="grid grid-cols-1 gap-8 px-5 py-8 sm:px-6 lg:grid-cols-4 lg:gap-2 lg:px-[6.8%] lg:py-7">
-          {channels.map((channel) => (
-            <div key={channel.department}>
+          {channels.map((channel, i) => (
+            <div key={channel.department} {...reveal(i)}>
               <p className="text-small font-semibold text-ink">
                 {channel.department}
               </p>
