@@ -4,6 +4,8 @@
    ink lead, then grey), and grids get hatched gutters or a faint square grid
    behind their drawings. */
 
+import { TwoToneWords } from "@/components/ui/Words";
+
 // Side padding inside the rails (24px, so content sits 48px from the edge
 // like every other page), and a full section with its top rule
 export const PAD = "px-6";
@@ -46,9 +48,13 @@ export function TwoTone({
   stack?: boolean;
 }) {
   return (
-    <Tag id={id} className="max-w-[34ch] text-balance text-lead font-semibold leading-[1.2] tracking-[-0.02em] text-ink">
-      {lead}
-      {rest ? <span className={`text-body ${stack ? "block" : ""}`}> {rest}</span> : null}
+    // its words rise in one after another the first time it is reached
+    <Tag
+      id={id}
+      data-words="view"
+      className="max-w-[34ch] text-balance text-lead font-semibold leading-[1.2] tracking-[-0.02em] text-ink"
+    >
+      <TwoToneWords lead={lead} rest={rest} restClass={`text-body ${stack ? "block" : ""}`} />
     </Tag>
   );
 }
@@ -60,10 +66,6 @@ export function TwoTone({
 export function FramedPage({ children }: { children: React.ReactNode }) {
   return (
     <main id="main" className="flex-1 bg-page text-ink">
-      {/* without scripts, nothing waits on an entrance animation */}
-      <noscript>
-        <style>{`[data-slot="blur-fade"]{opacity:1!important;filter:none!important;transform:none!important}[data-slot=\"scroll-reveal\"] span{opacity:1!important}`}</style>
-      </noscript>
       <div className="mx-auto max-w-[2000px] sm:px-6">
         <div>{children}</div>
       </div>

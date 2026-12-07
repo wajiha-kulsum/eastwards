@@ -1,5 +1,6 @@
 import { ArrowMark } from "@/components/ui/ArrowMark";
 import { ON_TINT, TINT } from "@/components/ui/framed";
+import { reveal } from "@/lib/reveal";
 
 /* Three step cards, shared by the Data Security and Application Security
    pages: arrows fill as the steps advance, and each result sits on its own
@@ -14,7 +15,7 @@ export function ProcessSteps({
   return (
     <ol className="mt-10 grid gap-4 sm:mt-12 lg:grid-cols-3 lg:grid-rows-[auto_auto_1fr_auto] lg:gap-x-6 lg:gap-y-0">
       {steps.map((step, i) => (
-        <li key={step.title} className={`grid rounded-3xl p-6 sm:p-8 lg:row-span-4 lg:grid-rows-subgrid ${TINT}`}>
+        <li key={step.title} {...reveal(i, 80)} className={`grid rounded-3xl p-6 sm:p-8 lg:row-span-4 lg:grid-rows-subgrid ${TINT}`}>
           {/* how far along this step is: one arrow filled per step reached */}
           <div aria-hidden="true" className="flex gap-1.5 text-primary">
             {steps.map((reached, n) => (

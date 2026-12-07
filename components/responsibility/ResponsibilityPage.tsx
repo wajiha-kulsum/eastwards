@@ -33,7 +33,7 @@ export default function ResponsibilityPage() {
       {/* Hero */}
       <section className={`grid items-start gap-8 ${PAD} pb-4 pt-0 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:pb-8`}>
         <div className="max-w-[760px]">
-          <h1 className="reveal-fallback text-balance font-display text-display font-bold leading-[1.02] tracking-[-0.03em] text-ink">
+          <h1 className="text-balance font-display text-display font-bold leading-[1.02] tracking-[-0.03em] text-ink">
             <TextAnimate as="span" by="word" animation="blurInUp" startOnView={false} once duration={0.35} delay={0.05}>
               {hero.title}
             </TextAnimate>
@@ -50,7 +50,7 @@ export default function ResponsibilityPage() {
               {hero.highlight}
             </TextAnimate>
           </h1>
-          <BlurFade delay={0.6} className="reveal-fallback">
+          <BlurFade delay={0.6}>
             <p className="mt-7 max-w-[60ch] text-pretty text-small leading-[1.7] text-body">{hero.lede}</p>
             <p className={`mt-4 max-w-[60ch] ${BODY}`}>{hero.framework}</p>
             {/* the two actions as a pair: one filled, one on the soft tint, same height */}
@@ -77,10 +77,10 @@ export default function ResponsibilityPage() {
         <ul aria-label={index.label} className="hidden grid-cols-2 gap-3 lg:grid">
           {pillars.map((pillar, i) => (
             <li key={pillar.id} className={i % 2 === 1 ? "translate-y-5" : undefined}>
-              <BlurFade delay={0.25 + i * 0.1} direction="up" offset={14} className="reveal-fallback">
+              <BlurFade delay={0.7 + i * 0.06}>
               <a
                 href={`#${pillar.id}`}
-                className={`group relative block aspect-[5/4] overflow-hidden rounded-2xl bg-line-strong transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 ${FOCUS}`}
+                className={`group relative block aspect-[5/4] overflow-hidden rounded-2xl bg-line-strong transition-transform duration-200 ease-out motion-safe:hover:-translate-y-1 ${FOCUS}`}
               >
                 <Image
                   src={pillar.image.src}
@@ -88,13 +88,13 @@ export default function ResponsibilityPage() {
                   fill
                   priority={i < 2}
                   sizes="(min-width: 1720px) 300px, 20vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                  className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                 />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                 <span className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2 text-small font-semibold text-white">
                   <span className="underline-on-group-hover">{pillar.short}</span>
                   <ArrowDown
-                    className="h-4 w-4 -translate-y-1 opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                    className="h-4 w-4 -translate-y-1 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100"
                     aria-hidden="true"
                   />
                 </span>
@@ -118,7 +118,7 @@ export default function ResponsibilityPage() {
               <BlurFade inView delay={i * 0.08} className="h-full">
               <a
                 href={`#${pillar.id}`}
-                className={`group flex h-full flex-col overflow-hidden rounded-2xl transition-[background-color,transform] duration-300 ease-out motion-safe:hover:-translate-y-1 ${TINT} ${TINT_HOVER} ${FOCUS}`}
+                className={`group flex h-full flex-col overflow-hidden rounded-2xl transition-[background-color,transform] duration-200 ease-out motion-safe:hover:-translate-y-1 ${TINT} ${TINT_HOVER} ${FOCUS}`}
               >
                 <span className="relative block aspect-[4/3] overflow-hidden bg-line-strong">
                   {/* decorative here: the section below carries the description */}
@@ -127,7 +127,7 @@ export default function ResponsibilityPage() {
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, calc(100vw - 48px)"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none"
+                    className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                 </span>
                 <span className="flex flex-1 flex-col p-6">
@@ -183,9 +183,9 @@ export default function ResponsibilityPage() {
                         <BlurFade inView delay={0.05 + j * 0.06}>
                           {/* the logo's outlined arrow marks each commitment and fills on hover */}
                           <div
-                            className={`group flex gap-4 rounded-2xl p-5 transition-[background-color,transform] duration-300 ease-out motion-safe:hover:translate-x-1 ${TINT} ${TINT_HOVER}`}
+                            className={`group flex gap-4 rounded-2xl p-5 transition-[background-color,transform] duration-200 ease-out motion-safe:hover:translate-x-1 ${TINT} ${TINT_HOVER}`}
                           >
-                            <ArrowMark className="mt-1 h-5 w-auto shrink-0 text-primary transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
+                            <ArrowMark className="mt-1 h-5 w-auto shrink-0 text-primary transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
                             <div>
                               <h3 className="text-small font-semibold text-ink">{item.term}</h3>
                               <p className="mt-1 text-small leading-[1.6] text-body">{item.body}</p>
@@ -206,7 +206,7 @@ export default function ResponsibilityPage() {
                     alt={pillar.image.alt}
                     fill
                     sizes="(min-width: 1720px) 680px, (min-width: 1024px) 45vw, calc(100vw - 48px)"
-                    className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                    className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                 </BlurFade>
               </div>

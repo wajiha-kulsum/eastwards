@@ -1,7 +1,4 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -9,18 +6,17 @@ type RevealProps = {
   className?: string;
 };
 
-/* Fade-up on scroll into view. Small offset, no bounce, stays quiet. */
+/* Settles into place the first time it is reached: opacity and a short
+   rise on the site's motion engine (lib/motion watches for it). Quiet, no
+   bounce. Server-safe. */
 export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const reduce = useReducedMotion();
   return (
-    <motion.div
+    <div
+      data-reveal="view"
+      style={{ "--reveal-delay": `${Math.round(delay * 1000)}ms` } as CSSProperties}
       className={className}
-      initial={reduce ? { opacity: 1 } : { opacity: 0, y: 10 }}
-      whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay, ease: "easeOut" }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

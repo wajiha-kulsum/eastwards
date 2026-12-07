@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { onScrollFrame } from "@/lib/motion";
 import { about } from "@/lib/about";
 
 /* "Comprehensive Digital Solutions" as a flat, scroll-driven walkthrough.
@@ -30,33 +31,23 @@ const STEP_SVH = 55;
 
 function PinnedLayers() {
   const runway = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState(0);
 
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const el = runway.current;
-      if (!el) return;
-      const total = el.offsetHeight - window.innerHeight;
-      if (total <= 0) return;
-      const seen = Math.min(total, Math.max(0, -el.getBoundingClientRect().top));
-      setProgress(seen / total);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  const active = Math.min(COUNT - 1, Math.floor(progress * COUNT));
+  // the specialisation whose stretch of the runway is being scrolled; React
+  // re-renders only when it changes, not on every frame
+  useEffect(
+    () =>
+      onScrollFrame(() => {
+        const el = runway.current;
+        if (!el) return;
+        const total = el.offsetHeight - window.innerHeight;
+        if (total <= 0) return;
+        const seen = Math.min(total, Math.max(0, -el.getBoundingClientRect().top));
+        const next = Math.min(COUNT - 1, Math.floor((seen / total) * COUNT));
+        return () => setActive(next);
+      }),
+    [],
+  );
   const step = STEPS[active];
   const layer = layers[step.layerIndex];
 
@@ -91,7 +82,7 @@ function PinnedLayers() {
                     type="button"
                     onClick={() => jumpTo(index)}
                     aria-current={current ? "true" : undefined}
-                    className="group relative block w-full cursor-pointer rounded-lg py-3.5 pl-5 pr-3 text-left transition-colors duration-300 hover:bg-white/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="group relative block w-full cursor-pointer rounded-lg py-3.5 pl-5 pr-3 text-left transition-colors duration-200 hover:bg-white/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {/* the marker of the specialisation in view */}
                     <span
@@ -127,8 +118,8 @@ function PinnedLayers() {
           <span aria-hidden="true" className="absolute bottom-5 left-[5px] top-5 w-px bg-white/15" />
           <span
             aria-hidden="true"
-            className="absolute left-[5px] top-5 w-px bg-primary transition-[height] duration-300 ease-out"
-            style={{ height: `calc((100% - 2.5rem) * ${Math.min(1, (active + 0.5) / COUNT)})` }}
+            className="absolute bottom-5 left-[5px] top-5 w-px origin-top bg-primary transition-transform duration-300 ease-out"
+            style={{ transform: `scaleY(${Math.min(1, (active + 0.5) / COUNT)})` }}
           />
           <ol className="relative space-y-6">
             {layers.map((item, index) => {
@@ -153,7 +144,7 @@ function PinnedLayers() {
                             : "bg-white/25"
                       }`}
                     />
-                    <span className={`transition-colors duration-300 ${current ? "font-semibold text-white" : "text-white/45 group-hover:text-white/80"}`}>
+                    <span className={`transition-colors duration-200 ${current ? "font-semibold text-white" : "text-white/45 group-hover:text-white/80"}`}>
                       {item.short}
                     </span>
                   </button>

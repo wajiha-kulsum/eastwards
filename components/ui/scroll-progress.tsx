@@ -6,35 +6,35 @@
 "use client";
 
 import * as React from "react";
-import { motion, useScroll, type HTMLMotionProps } from "motion/react";
-
+import { onScrollFrame } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
- * A hairline that fills as the page — or `container`, when given — scrolls.
- * It is pinned to the top of the viewport by default; inside a scroller,
- * position it yourself, e.g. `sticky top-0`. The bar moves only when the
- * reader scrolls, so it has no reduced-motion variant.
- * Eastwards: the fill is the brand blue (bg-primary) and it sits above the
- * sticky header (z-[60]).
+ * A hairline that fills as the page scrolls, pinned to the top of the
+ * viewport. Eastwards: the shared scroll frame (lib/motion) writes
+ * --progress and CSS scales the bar; the fill is the brand blue and it sits
+ * above the sticky header. It moves only when the reader scrolls, so it has
+ * no reduced-motion variant.
  */
-function ScrollProgress({
-  container,
-  className,
-  style,
-  ...props
-}: Omit<HTMLMotionProps<"div">, "children"> & {
-  /** Track this scrollable element instead of the page. */
-  container?: React.RefObject<HTMLElement | null>;
-}) {
-  const { scrollYProgress } = useScroll(container ? { container } : undefined);
+function ScrollProgress({ className, ...props }: Omit<React.ComponentProps<"div">, "children">) {
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    return onScrollFrame(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      return () => el.style.setProperty("--progress", p.toFixed(4));
+    });
+  }, []);
 
   return (
-    <motion.div
+    <div
+      ref={ref}
       data-slot="scroll-progress"
       aria-hidden="true"
       className={cn("fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-primary", className)}
-      style={{ scaleX: scrollYProgress, ...style }}
       {...props}
     />
   );

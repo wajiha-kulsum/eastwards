@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { onScrollFrame, useReducedMotion, useSeen } from "@/lib/motion";
 import { ArrowDown, Ban, Check, EyeOff, Pause, RotateCcw } from "lucide-react";
 import { ArrowMark } from "@/components/ui/ArrowMark";
 import { FOCUS, TINT, TINT_HOVER } from "@/components/ui/framed";
@@ -36,7 +36,7 @@ export function AgentTrace() {
   const { trace } = aiSecurity;
   const total = trace.steps.length;
   const box = useRef<HTMLElement>(null);
-  const inView = useInView(box, { once: true, margin: "-80px" });
+  const inView = useSeen(box);
   const reduce = useReducedMotion();
   const [streamed, setStreamed] = useState(0);
   const [decision, setDecision] = useState<"approved" | "declined" | null>(null);
@@ -76,7 +76,7 @@ export function AgentTrace() {
               onClick={replay}
               className={`group inline-flex min-h-9 items-center gap-1.5 rounded-full bg-page px-3 text-[14px] font-medium text-ink transition-colors duration-200 hover:text-link ${FOCUS}`}
             >
-              <RotateCcw className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-rotate-90" aria-hidden="true" />
+              <RotateCcw className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-rotate-90" aria-hidden="true" />
               {trace.replay}
             </button>
           ) : null}
@@ -140,7 +140,7 @@ export function AgentTrace() {
                         type="button"
                         disabled={!visible}
                         onClick={() => setDecision("approved")}
-                        className={`inline-flex min-h-9 items-center rounded-full bg-primary px-4 text-[14px] font-semibold text-white transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[0.96] ${FOCUS}`}
+                        className={`inline-flex min-h-9 items-center rounded-full bg-primary px-4 text-[14px] font-semibold text-white transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.96] ${FOCUS}`}
                       >
                         {trace.approve}
                       </button>
@@ -148,7 +148,7 @@ export function AgentTrace() {
                         type="button"
                         disabled={!visible}
                         onClick={() => setDecision("declined")}
-                        className={`inline-flex min-h-9 items-center rounded-full bg-page px-4 text-[14px] font-semibold text-ink transition-[color,transform] duration-150 hover:text-link active:scale-[0.96] ${FOCUS}`}
+                        className={`inline-flex min-h-9 items-center rounded-full bg-page px-4 text-[14px] font-semibold text-ink transition-[color,transform] duration-200 hover:text-link active:scale-[0.96] ${FOCUS}`}
                       >
                         {trace.decline}
                       </button>
@@ -201,15 +201,29 @@ export function AttackMap() {
   // on wide screens the map pins under the header and the scroll walks it;
   // narrower screens have no room to pin, so there the visitor taps through
   const pinned = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
-  const [progress, setProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(0);
   const [picked, setPicked] = useState(0);
-  const { scrollYProgress } = useScroll({ target: wrap, offset: [`start ${PIN_TOP}px`, "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (v) => setProgress(v));
+  const segments = useRef<HTMLSpanElement>(null);
 
-  const position = progress * n;
-  const active = pinned ? Math.min(n - 1, Math.floor(position)) : picked;
-  // how far through the current surface the scroll is, for its timer segment
-  const within = pinned ? Math.min(1, position - active) : 1;
+  // the surface whose stretch of the pinned section is being scrolled (React
+  // re-renders only when it changes), and how far through it the scroll is,
+  // written to --within for its timer segment: CSS does the filling
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    return onScrollFrame(() => {
+      const { top, height } = el.getBoundingClientRect();
+      const travel = height - (window.innerHeight - PIN_TOP);
+      const position = Math.min(1, Math.max(0, (PIN_TOP - top) / (travel || 1))) * n;
+      const index = Math.min(n - 1, Math.floor(position));
+      return () => {
+        segments.current?.style.setProperty("--within", Math.max(0.08, Math.min(1, position - index)).toFixed(3));
+        setScrolled(index);
+      };
+    });
+  }, [n]);
+
+  const active = pinned ? scrolled : picked;
   const surface = map.surfaces[active];
 
   const pick = (i: number) => {
@@ -281,7 +295,7 @@ export function AttackMap() {
         {/* what happens on the chosen surface, and what stops it */}
         <div aria-live="polite">
           <p className="text-[15px] font-semibold text-link">{map.label}</p>
-          <div key={surface.id} className="motion-safe:animate-[ew-rise_0.45s_cubic-bezier(0.22,1,0.36,1)]">
+          <div key={surface.id} className="motion-safe:animate-[ew-rise_600ms_var(--ease-out)]">
             <h3 className="mt-3 font-display text-[clamp(26px,2.6vw,36px)] font-bold leading-[1.1] tracking-[-0.02em] text-ink">
               {surface.label}
             </h3>
@@ -301,7 +315,7 @@ export function AttackMap() {
             <span className="text-[14px] tabular-nums text-body">
               {active + 1} of {n}
             </span>
-            <span className="flex gap-1">
+            <span ref={segments} className="flex gap-1">
               {map.surfaces.map((s, i) => (
                 <button
                   key={s.id}
@@ -314,7 +328,7 @@ export function AttackMap() {
                   <span className="block h-1.5 w-7 overflow-hidden rounded-full bg-line-strong transition-colors group-hover:bg-body/40">
                     <span
                       className="block h-full origin-left rounded-full bg-primary"
-                      style={{ transform: `scaleX(${i < active ? 1 : i === active ? Math.max(0.08, within) : 0})` }}
+                      style={{ transform: `scaleX(${i < active ? 1 : i === active ? (pinned ? "var(--within, 1)" : 1) : 0})` }}
                     />
                   </span>
                 </button>
@@ -323,7 +337,7 @@ export function AttackMap() {
             {pinned && active < n - 1 ? (
               <span className="ml-auto hidden items-center gap-2 text-[14px] text-body lg:inline-flex">
                 {map.scrollHint}
-                <ArrowDown className="h-4 w-4 motion-safe:animate-bounce" aria-hidden="true" />
+                <ArrowDown className="h-4 w-4 motion-safe:animate-[ew-nudge_2.4s_ease-in-out_infinite]" aria-hidden="true" />
               </span>
             ) : (
               <button
@@ -351,7 +365,7 @@ type Pillar = (typeof aiSecurity.pillars.items)[number];
    along the lifecycle that service sits. */
 export function LifecycleCards({ items, outcomeLabel }: { items: readonly Pillar[]; outcomeLabel: string }) {
   const list = useRef<HTMLOListElement>(null);
-  const inView = useInView(list, { once: true, margin: "-120px" });
+  const inView = useSeen(list);
   const reduce = useReducedMotion();
   // how far along the lifecycle bar is lit: -1 none, 3 all four
   const [litStep, setLit] = useState(-1);
@@ -378,7 +392,7 @@ export function LifecycleCards({ items, outcomeLabel }: { items: readonly Pillar
             onMouseEnter={() => setHover(i)}
             onFocus={() => setHover(i)}
             onBlur={() => setHover(null)}
-            className={`group relative flex flex-col overflow-hidden rounded-2xl p-6 pt-8 transition-[background-color,transform] duration-300 ${EASE} motion-safe:hover:-translate-y-1 sm:p-7 sm:pt-9 xl:row-span-5 xl:grid xl:grid-rows-subgrid xl:gap-0 ${TINT} ${TINT_HOVER} ${FOCUS}`}
+            className={`group relative flex flex-col overflow-hidden rounded-2xl p-6 pt-8 transition-[background-color,transform] duration-200 ${EASE} motion-safe:hover:-translate-y-1 sm:p-7 sm:pt-9 xl:row-span-5 xl:grid xl:grid-rows-subgrid xl:gap-0 ${TINT} ${TINT_HOVER} ${FOCUS}`}
           >
             {/* one segment of the lifecycle bar that runs across the four card tops */}
             <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-line-strong">

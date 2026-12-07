@@ -6,50 +6,56 @@
 "use client";
 
 import * as React from "react";
-import { useInView, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-
+import { onFirstSeen } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Counts from `startValue` to `value` on a spring when it scrolls into view.
- * Digits are tabular, so the width holds while it counts. With reduced
- * motion it shows `value` at once.
+ * Counts up to `value` the first time it is reached, on the site's curve
+ * (a fast start, a long soft landing). It renders the final value, so
+ * without scripts or with reduced motion it simply shows it; digits are
+ * tabular and the width is held, so nothing beside it shifts.
  */
 function NumberTicker({
   value,
   startValue = 0,
   delay = 0,
   className,
+  style,
   ...props
 }: Omit<React.ComponentProps<"span">, "children"> & { value: number; startValue?: number; delay?: number }) {
   const ref = React.useRef<HTMLSpanElement>(null);
-  const reduceMotion = useReducedMotion();
-  const motionValue = useMotionValue(startValue);
-  const spring = useSpring(motionValue, { damping: 60, stiffness: 100 });
-  const inView = useInView(ref, { once: true, margin: "0px" });
 
   React.useEffect(() => {
-    if (reduceMotion) {
-      if (ref.current) ref.current.textContent = String(value);
-      return;
-    }
-    if (!inView) return;
-    const timer = setTimeout(() => motionValue.set(value), delay * 1000);
-    return () => clearTimeout(timer);
-  }, [reduceMotion, inView, delay, value, motionValue]);
-
-  // Writes straight to the DOM: a re-render per spring frame is wasted work.
-  React.useEffect(
-    () =>
-      spring.on("change", (latest) => {
-        if (ref.current) ref.current.textContent = String(Math.round(latest));
-      }),
-    [spring]
-  );
+    const el = ref.current;
+    if (!el || !document.documentElement.hasAttribute("data-motion")) return;
+    let frame = 0;
+    el.textContent = String(startValue);
+    const stop = onFirstSeen(el, () => {
+      const start = performance.now() + delay * 1000;
+      const tick = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - start) / 1000));
+        // easeOutQuint, the JS twin of cubic-bezier(0.22, 1, 0.36, 1)
+        el.textContent = String(Math.round(startValue + (value - startValue) * (1 - (1 - t) ** 5)));
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    });
+    return () => {
+      stop();
+      cancelAnimationFrame(frame);
+      el.textContent = String(value);
+    };
+  }, [value, startValue, delay]);
 
   return (
-    <span ref={ref} data-slot="number-ticker" className={cn("inline-block tabular-nums", className)} {...props}>
-      {startValue}
+    <span
+      ref={ref}
+      data-slot="number-ticker"
+      style={{ minWidth: `${String(value).length}ch`, ...style }}
+      className={cn("inline-block tabular-nums", className)}
+      {...props}
+    >
+      {value}
     </span>
   );
 }

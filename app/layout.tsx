@@ -4,6 +4,7 @@ import { Instrument_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Footer } from "@/components/Footer";
 import { ConsentBanner } from "@/components/legal/ConsentBanner";
+import { MotionEngine } from "@/components/MotionEngine";
 import { Navbar } from "@/components/Navbar";
 import { JsonLd } from "@/components/SeoJsonLd";
 import {
@@ -54,6 +55,8 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
+const MOTION_ON = `(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.setAttribute("data-motion","");setTimeout(function(){if(!window.__ewMotion)d.removeAttribute("data-motion")},4000)})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -62,6 +65,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${interDisplay.variable} ${instrumentSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col transition-colors duration-300">
+        {/* Turns motion on before first paint (app/globals.css, "Motion"),
+            unless the visitor prefers reduced motion. Without scripts it never
+            runs and every element is simply in place; if the site's scripts
+            fail to load, it turns motion off again so nothing stays hidden. */}
+        <script dangerouslySetInnerHTML={{ __html: MOTION_ON }} />
         <JsonLd data={organizationJsonLd} />
         {/* Owns the `dark` class and its storage: stored theme wins, else
             system preference. Its own blocking script applies the theme
@@ -84,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           {children}
           <Footer />
+          <MotionEngine />
         </ThemeProvider>
       </body>
     </html>

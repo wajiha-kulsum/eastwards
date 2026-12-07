@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { BODY, FOCUS, FramedPage, PAD, TINT, TINT_HOVER, TwoTone } from "@/components/ui/framed";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { TwoToneWords } from "@/components/ui/Words";
 import { ArrowMark } from "@/components/ui/ArrowMark";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
@@ -10,6 +11,7 @@ import { dataSecurity } from "@/lib/data-security";
 import { ARROW_NUDGE, DISPLAY_H2, PhotoHero } from "./PhotoHero";
 import { ProcessSteps } from "./ProcessSteps";
 import { RecordJourney } from "./RecordJourney";
+import { reveal } from "@/lib/reveal";
 
 /* /services/data-security, the sibling of AI Security: same frame, hero and
    section bar. Its one idea is the example customer record that changes
@@ -34,8 +36,8 @@ export default function DataSecurityPage() {
           scrim="from-black/90 via-black/60 via-45% to-transparent sm:via-black/70 sm:via-55% lg:from-black/90 lg:via-black/60 lg:via-40% lg:to-transparent lg:to-85%"
         />
         <BlurFade
-          delay={0.45}
-          className="reveal-fallback mt-8 grid gap-6 sm:mt-10 lg:grid-cols-12 lg:items-end lg:gap-10"
+          delay={0.9}
+          className="mt-8 grid gap-6 sm:mt-10 lg:grid-cols-12 lg:items-end lg:gap-10"
         >
           <div className="lg:col-span-7">
             <p className="max-w-[60ch] text-pretty text-[clamp(18px,1.5vw,22px)] leading-[1.55] text-ink">
@@ -73,13 +75,12 @@ export default function DataSecurityPage() {
         className={`grid items-center gap-8 ${PAD} pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14`}
       >
         <div>
-          <h2 id="challenge-heading" className={DISPLAY_H2}>
-            {challenge.lead}
-            <span className="text-body"> {challenge.rest}</span>
+          <h2 id="challenge-heading" data-words="view" className={DISPLAY_H2}>
+            <TwoToneWords lead={challenge.lead} rest={challenge.rest} />
           </h2>
           <p className={`mt-6 max-w-[58ch] text-pretty ${BODY}`}>{challenge.body}</p>
         </div>
-        <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl bg-line-strong">
+        <div {...reveal(1)} className="group relative aspect-[16/10] overflow-hidden rounded-3xl bg-line-strong">
           <Image
             src={challenge.image.src}
             alt={challenge.image.alt}
@@ -110,11 +111,10 @@ export default function DataSecurityPage() {
           className={`grid scroll-mt-12 gap-10 ${PAD} py-12 sm:py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16`}
         >
           <div>
-            <h2 id="why-heading" className={DISPLAY_H2}>
-              {why.lead}
-              <span className="text-body"> {why.rest}</span>
+            <h2 id="why-heading" data-words="view" className={DISPLAY_H2}>
+              <TwoToneWords lead={why.lead} rest={why.rest} />
             </h2>
-            <div className="group relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl bg-line-strong">
+            <div {...reveal(1)} className="group relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl bg-line-strong">
               <Image
                 src={why.image.src}
                 alt={why.image.alt}
@@ -125,9 +125,9 @@ export default function DataSecurityPage() {
             </div>
           </div>
           <ul className="grid content-between gap-8 lg:py-2">
-            {why.items.map((item) => (
-              <li key={item.title} className="group flex gap-4">
-                <ArrowMark className="mt-1 h-5 w-auto shrink-0 text-primary transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
+            {why.items.map((item, i) => (
+              <li key={item.title} {...reveal(i)} className="group flex gap-4">
+                <ArrowMark className="mt-1 h-5 w-auto shrink-0 text-primary transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
                 <div>
                   <h3 className="text-[20px] font-semibold leading-[1.3] text-ink">{item.title}</h3>
                   <p className="mt-1 max-w-[56ch] text-pretty text-small leading-[1.6] text-body">{item.body}</p>
@@ -162,14 +162,15 @@ export default function DataSecurityPage() {
             <div className="px-6 py-16 sm:px-10 lg:px-12 lg:py-24">
               <h2
                 id="assessment-heading"
+                data-words="view"
                 className="max-w-[16ch] text-balance font-display text-[clamp(34px,4.2vw,64px)] font-bold leading-[1.04] tracking-[-0.03em] text-white"
               >
-                {cta.title}
+                <TwoToneWords lead={cta.title} />
               </h2>
-              <p className="mt-5 max-w-[46ch] text-pretty text-[clamp(18px,1.4vw,21px)] leading-[1.55] text-white/90">
+              <p {...reveal(4)} className="mt-5 max-w-[46ch] text-pretty text-[clamp(18px,1.4vw,21px)] leading-[1.55] text-white/90">
                 {cta.body}
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div {...reveal(6)} className="mt-8 flex flex-wrap items-center gap-3">
                 <PrimaryButton
                   href={cta.action.href}
                   className="group min-h-12 gap-2 px-7 text-small active:scale-[0.97]"

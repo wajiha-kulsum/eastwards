@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowMark } from "@/components/ui/ArrowMark";
 import { ON_TINT, TINT } from "@/components/ui/framed";
+import { onScrollFrame } from "@/lib/motion";
 
 /* A list of services beside one example (a customer record on Data Security,
    a release on Application Security). On wide screens the example stays in
@@ -55,22 +56,18 @@ export function RecordJourney({ items, example }: { items: readonly Service[]; e
   const [active, setActive] = useState(0);
   const list = useRef<HTMLOListElement>(null);
 
-  useEffect(() => {
-    // the last service to pass the middle of the screen is the one being read:
-    // measured on scroll, because an observer misses rows a fast scroll jumps over
-    const read = () => {
-      const rows = [...(list.current?.children ?? [])];
-      const passed = rows.filter((row) => row.getBoundingClientRect().top <= window.innerHeight * 0.5);
-      setActive(Math.max(0, passed.length - 1));
-    };
-    read();
-    window.addEventListener("scroll", read, { passive: true });
-    window.addEventListener("resize", read);
-    return () => {
-      window.removeEventListener("scroll", read);
-      window.removeEventListener("resize", read);
-    };
-  }, []);
+  // the last service to pass the middle of the screen is the one being read:
+  // measured on the shared scroll frame, because an observer misses rows a
+  // fast scroll jumps over
+  useEffect(
+    () =>
+      onScrollFrame(() => {
+        const rows = [...(list.current?.children ?? [])];
+        const passed = rows.filter((row) => row.getBoundingClientRect().top <= window.innerHeight * 0.5);
+        return () => setActive(Math.max(0, passed.length - 1));
+      }),
+    [],
+  );
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
@@ -80,7 +77,7 @@ export function RecordJourney({ items, example }: { items: readonly Service[]; e
             key={items[active].id}
             record={items[active].record}
             example={example}
-            className="motion-safe:animate-[ew-rise_0.45s_cubic-bezier(0.22,1,0.36,1)]"
+            className="motion-safe:animate-[ew-rise_600ms_var(--ease-out)]"
           />
           {/* where this service sits among the seven */}
           <div aria-hidden="true" className="mt-5 flex gap-1.5">
@@ -98,11 +95,12 @@ export function RecordJourney({ items, example }: { items: readonly Service[]; e
         {items.map((item, i) => (
           <li
             key={item.id}
+            data-reveal="view"
             className="group lg:flex lg:min-h-[280px] lg:flex-col lg:justify-center lg:py-8"
           >
             <div className="flex gap-4">
               <ArrowMark
-                className={`mt-1 h-6 w-auto shrink-0 text-primary transition-transform duration-300 ease-out group-hover:translate-x-0.5 ${
+                className={`mt-1 h-6 w-auto shrink-0 text-primary transition-transform duration-200 ease-out group-hover:translate-x-0.5 ${
                   i === active ? "lg:[&_path]:fill-current" : ""
                 }`}
               />

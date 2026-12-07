@@ -22,6 +22,17 @@
 
   --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
   --font-display: var(--font-inter-display), system-ui, sans-serif;
+
+  /* Motion: one curve for almost everything (a fast start and a long, soft
+     landing), so the site moves as one piece. ease-out, the bare
+     `transition` utility and every motion rule below use it. The slow-in,
+     slow-out curve is kept for big deliberate moves (the hero photo). */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 200ms; /* hovers */
+  --dur-enter: 800ms; /* entrances */
+  --dur-scene: 1000ms; /* large scene changes */
 }
 
 body {
@@ -82,7 +93,7 @@ html {
   background-size: 0% 1px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  transition: background-size 0.3s ease-out;
+  transition: background-size 200ms var(--ease-out);
 }
 
 .link-underline-sweep:hover,
@@ -385,7 +396,7 @@ html {
   }
 }
 .tile-in {
-  animation: tile-in 500ms ease-out both;
+  animation: tile-in 600ms var(--ease-out) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .tile-in {
@@ -410,9 +421,9 @@ html {
   color: var(--color-ink);
   font-size: var(--text-small);
   transition:
-    border-color 150ms ease,
-    background-color 150ms ease,
-    box-shadow 150ms ease;
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
 }
 .phone-field:focus-within {
   border-color: var(--color-primary);
@@ -456,17 +467,16 @@ select option {
   color: var(--color-ink);
 }
 
-/* About capability stack: a layer's title and points come into focus
-   (blur and opacity, a few pixels of rise) when the layer changes. */
+/* About capability stack: a layer's title and points settle in (opacity
+   and a short rise) when the layer changes. */
 @keyframes focus-in {
   from {
     opacity: 0;
-    filter: blur(8px);
-    transform: translateY(6px);
+    transform: translateY(20px);
   }
 }
 .focus-in {
-  animation: focus-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: focus-in 600ms var(--ease-out) backwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .focus-in {
@@ -498,35 +508,104 @@ select:-webkit-autofill {
   caret-color: #f2f2f2;
 }
 
-/* Above-the-fold entrances (the About hero) render hidden on the server and
-   are revealed by motion once scripts run. If scripts are slow, this shows
-   them anyway after 1.4s: a CSS animation outranks motion's inline styles,
-   and by then motion's own entrance has finished. */
-.reveal-fallback,
-.reveal-fallback [data-slot="text-animate-segment"] {
-  animation: reveal-fallback 0s 1.4s forwards;
+/* ---------- Motion ----------
+   Everything here waits on <html data-motion>, which a script in the root
+   layout sets before first paint unless the visitor prefers reduced motion.
+   Without it (no scripts, reduced motion) every element is simply in its
+   final place. Only transform and opacity move, plus a clip-path on the
+   hero photo and a mask on paragraphs. Entrances use backwards fill, so
+   once played they leave no styles behind for hovers to fight.
+
+   data-reveal="load"  plays as the page opens, in CSS, before scripts run
+   data-reveal="view"  waits until lib/motion marks it data-shown (reached)
+   data-words          the same, word by word in reading order (headings)
+   --reveal-delay      when it starts; siblings stagger by 20 to 80ms */
+html[data-motion] [data-reveal="view"]:not([data-shown]),
+html[data-motion] [data-words="view"]:not([data-shown]) [data-seg] {
+  opacity: 0;
 }
-@keyframes reveal-fallback {
+html[data-motion] :is([data-reveal="load"], [data-reveal="view"][data-shown]) {
+  animation: ew-enter var(--dur-enter) var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+html[data-motion] :is([data-words="load"], [data-words="view"][data-shown]) [data-seg] {
+  animation: ew-word var(--dur-enter) var(--ease-out)
+    calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--stagger, 60ms)) backwards;
+}
+/* paragraphs read in from the top down: a soft edge sweeps down the text */
+html[data-motion] :is([data-reveal="load"], [data-reveal="view"][data-shown]) p {
+  animation: ew-sweep var(--dur-scene) var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+html[data-motion] p:is([data-reveal="load"], [data-reveal="view"][data-shown]) {
+  animation:
+    ew-enter var(--dur-enter) var(--ease-out) var(--reveal-delay, 0ms) backwards,
+    ew-sweep var(--dur-scene) var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+@keyframes ew-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 24px), 0);
+  }
+}
+@keyframes ew-word {
+  from {
+    opacity: 0;
+    transform: translate3d(0, min(0.45em, 32px), 0);
+  }
+}
+@keyframes ew-sweep {
+  from {
+    -webkit-mask-image: linear-gradient(#000 40%, transparent 60%);
+    mask-image: linear-gradient(#000 40%, transparent 60%);
+    -webkit-mask-size: 100% 250%;
+    mask-size: 100% 250%;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
   to {
-    opacity: 1;
-    filter: none;
-    transform: none;
+    -webkit-mask-image: linear-gradient(#000 40%, transparent 60%);
+    mask-image: linear-gradient(#000 40%, transparent 60%);
+    -webkit-mask-size: 100% 250%;
+    mask-size: 100% 250%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
   }
 }
 
-/* About hero photo: settles from a slight zoom as the page opens. CSS, so
-   it plays before scripts load. */
-@keyframes about-hero-settle {
+/* The one memorable moment: as a page opens, its hero photo is drawn in
+   from the left, travelling east like the name, and settles from a slight
+   zoom; the arrow and headline follow it (components/services/PhotoHero). */
+html[data-motion] .hero-photo {
+  animation:
+    ew-wipe var(--dur-scene) var(--ease-in-out) backwards,
+    ew-settle 1600ms var(--ease-out) backwards;
+}
+@keyframes ew-wipe {
   from {
-    transform: scale(1.06);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
-.about-hero-settle {
-  animation: about-hero-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes ew-settle {
+  from {
+    transform: scale(1.04);
+  }
 }
+
+/* Scroll-linked effects: lib/motion writes the variable, CSS moves */
+[data-slot="scroll-progress"] {
+  transform: scaleX(var(--progress, 0));
+}
+[data-slot="scroll-reveal"] [data-seg] {
+  opacity: clamp(0.15, calc(0.15 + 0.85 * (var(--progress, 1) * var(--n) - var(--i))), 1);
+}
+
+/* If the setting changes after the page opened, show the final state */
 @media (prefers-reduced-motion: reduce) {
-  .about-hero-settle {
-    animation: none;
+  html[data-motion] :is([data-reveal], [data-seg], [data-reveal] p, .hero-photo) {
+    opacity: 1 !important;
+    animation: none !important;
   }
 }
 
@@ -569,18 +648,17 @@ html:not(:has(.keep-borders)) [class*=":ring-1"] {
 }
 
 /* Careers tile chart: a tile lights up blue under the cursor and fades back
-   slowly, so moving across the chart leaves a short trail; the blue crest
-   tiles pulse gently, like live activity. Both off under reduced motion. */
+   the same way; the blue crest tiles pulse gently, like live activity.
+   Both off under reduced motion. */
 .tile {
   transition:
-    fill 700ms ease-out,
-    opacity 700ms ease-out;
+    fill 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
 }
 @media (hover: hover) {
   .tile:hover {
     fill: var(--color-primary);
     opacity: 1;
-    transition-duration: 60ms;
   }
 }
 @keyframes tile-pulse {
@@ -590,7 +668,7 @@ html:not(:has(.keep-borders)) [class*=":ring-1"] {
 }
 .tile-pulse {
   animation:
-    tile-in 500ms ease-out both,
+    tile-in 600ms var(--ease-out) backwards,
     tile-pulse 3.6s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -622,6 +700,9 @@ html:not(:has(.keep-borders)) [class*=":ring-1"] {
   to { stroke-dashoffset: -3; }
 }
 @keyframes ew-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(20px); }
+}
+/* a calm nudge for a scroll hint, in place of a bounce */
+@keyframes ew-nudge {
+  50% { transform: translateY(4px); }
 }
