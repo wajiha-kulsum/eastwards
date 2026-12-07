@@ -1041,84 +1041,12 @@ export const servicePages: readonly ServicePageContent[] = [
     ],
   },
   {
+    /* rendered by its own page (components/services/ApplicationSecurityPage.tsx,
+       copy in lib/application-security.ts); this entry keeps it in menus and metadata */
     slug: "application-security",
     title: "Application Security & DevSecOps",
-    lede: "Shift-left security, integrated early in the software development lifecycle.",
-    blocks: [
-      {
-        kind: "lead",
-        body: "With the rapid expansion of application transformation from on-premises to cloud computing or hybrid environments, the rate of potential risks and security breaches has increased multiple fold. This transition also induces breaches across the application layer. Integrating security measures early in the software development lifecycle in conjunction with DevOps helps organizations reduce costs, identify and mitigate potential risks in the early stages, and minimize impact during production rollouts. Additionally, application security provides an element of security through the Shift-left DevOps process.",
-      },
-      {
-        kind: "prose",
-        heading: "Solution",
-        paragraphs: [
-          "Eastwards application security services help organizations establish a holistic security ecosystem by implementing the latest innovations and technological changes. We enhance the security within DevOps using automation, helping reduce false detections and ensuring rapid countermeasures. We follow a three-step process that begins with threat modeling, followed by vulnerability assessment and intrusion testing on the application attack surface across all the firm’s devices. We map the maturity curve on the current blueprint of the organization and help assess the areas of improvement in the organization’s security ecosystem. Eastwards helps design the application security governance framework and modify the existing application landscape to establish DevSecOps. Our security framework helps organizations implement collaboration, automation, and agility within DevOps lifecycle phases.",
-        ],
-      },
-      {
-        kind: "panels",
-        heading: "DevSecOps Services",
-        groups: [
-          {
-            title: "Threat Modeling",
-            body: "We help assess the digital landscape to identify potential risks and integrate security models within the design phases to shift left early in the SDLC process, which includes:",
-            items: [
-              {
-                title:
-                  "Using the STRIDE, VAST, or PASTA methodologies to identify potential threats",
-              },
-              { title: "Leveraging the DREAD model for severity ratings" },
-              {
-                title:
-                  "Integrating threat models into the development lifecycle",
-              },
-            ],
-          },
-          {
-            title: "Software Composition Analysis",
-            body: "We help organizations manage open-source components and analyze threat patterns and vulnerabilities. Our service includes:",
-            items: [
-              { title: "Open-source governance" },
-              { title: "Integration of SCA (Software Composition Analysis)" },
-              { title: "Software bill of materials (BOM)" },
-            ],
-          },
-          {
-            title: "Static & Dynamic Application Security Testing",
-            body: "We facilitate static development lifecycle testing with automated and comprehensive testing to shift-left security. Our service includes:",
-            items: [
-              { title: "AST tool integration into the IDE and CI/CD pipeline" },
-              { title: "Mobile and API testing" },
-              { title: "False detection analysis" },
-              { title: "Intrusion testing" },
-            ],
-          },
-          {
-            title: "Application Vulnerability Management",
-            body: "We help organizations draw the correlation between all vulnerabilities and automate and customize risk assessments, including:",
-            items: [
-              { title: "Vulnerability correlation" },
-              { title: "De-duplication" },
-              { title: "False positive analysis" },
-              { title: "Dashboards and reporting" },
-            ],
-          },
-        ],
-      },
-      {
-        kind: "bullets",
-        heading: "Benefits",
-        items: [
-          "Integrated agile methodology within the application security model",
-          "Facilitates business scalability in the security validation process by mitigating manual inspection bottlenecks without compromising organizations’ data",
-          "Develop self-service by facilitating automated security inspections as part of the deployment pipeline",
-          "Maximized value at a lower cost for our clients without the need to invest in and own offshore assets",
-          "Service delivered from a physically and logically secure (ISO 27001, SOC Type 2) facility",
-          "Accelerated maturity, improvement, and faster response to incidents",
-        ],
-      },
-    ],
+    lede: "Senior led application security and DevSecOps for Singapore software teams: threat modelling, SBOMs, code and API testing, AI guardrails and evidence mapped to the PDPA, CSA and MAS.",
+    blocks: [],
   },
   {
     /* rendered by its own page (components/services/DataSecurityPage.tsx,

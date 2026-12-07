@@ -3,20 +3,33 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowMark } from "@/components/ui/ArrowMark";
 import { ON_TINT, TINT } from "@/components/ui/framed";
-import { dataSecurity } from "@/lib/data-security";
 
-/* The seven services beside one example customer record. On wide screens the
-   record stays in view and changes to match the service being read; on
-   narrower ones each service carries its own copy of the record. */
+/* A list of services beside one example (a customer record on Data Security,
+   a release on Application Security). On wide screens the example stays in
+   view and changes to match the service being read; on narrower ones each
+   service carries its own copy of it. */
 
-type Service = (typeof dataSecurity.services.items)[number];
+type Example = {
+  title: string;
+  rows: readonly { label: string; value: string; on: boolean }[];
+  note: string;
+};
 
-function Record({ record, className = "" }: { record: Service["record"]; className?: string }) {
+type Service = {
+  id: string;
+  title: string;
+  outcome: string;
+  body: string;
+  points?: readonly string[];
+  record: Example;
+};
+
+function Record({ record, example, className = "" }: { record: Example; example: string; className?: string }) {
   return (
     <figure className={`rounded-3xl p-6 sm:p-8 ${TINT} ${className}`}>
       <figcaption className="flex items-baseline justify-between gap-4">
         <span className="text-small font-semibold text-ink">{record.title}</span>
-        <span className={`shrink-0 text-[14px] ${ON_TINT}`}>{dataSecurity.services.example}</span>
+        <span className={`shrink-0 text-[14px] ${ON_TINT}`}>{example}</span>
       </figcaption>
       <dl className="mt-5 grid gap-2">
         {record.rows.map((row) => (
@@ -38,8 +51,7 @@ function Record({ record, className = "" }: { record: Service["record"]; classNa
   );
 }
 
-export function RecordJourney() {
-  const { items } = dataSecurity.services;
+export function RecordJourney({ items, example }: { items: readonly Service[]; example: string }) {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLOListElement>(null);
 
@@ -67,6 +79,7 @@ export function RecordJourney() {
           <Record
             key={items[active].id}
             record={items[active].record}
+            example={example}
             className="motion-safe:animate-[ew-rise_0.45s_cubic-bezier(0.22,1,0.36,1)]"
           />
           {/* where this service sits among the seven */}
@@ -85,7 +98,7 @@ export function RecordJourney() {
         {items.map((item, i) => (
           <li
             key={item.id}
-            className="group lg:flex lg:min-h-[280px] lg:flex-col lg:justify-center"
+            className="group lg:flex lg:min-h-[280px] lg:flex-col lg:justify-center lg:py-8"
           >
             <div className="flex gap-4">
               <ArrowMark
@@ -101,9 +114,19 @@ export function RecordJourney() {
                   {item.outcome}
                 </p>
                 <p className="mt-2 max-w-[56ch] text-pretty text-small leading-[1.6] text-body">{item.body}</p>
+                {item.points ? (
+                  <ul className="mt-4 grid max-w-[56ch] gap-2">
+                    {item.points.map((point) => (
+                      <li key={point} className="flex gap-3 text-pretty text-[16px] leading-[1.5] text-body">
+                        <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             </div>
-            <Record record={item.record} className="mt-6 lg:hidden" />
+            <Record record={item.record} example={example} className="mt-6 lg:hidden" />
           </li>
         ))}
       </ol>
