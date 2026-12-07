@@ -1,0 +1,13 @@
+# Weekly pull requests that keep npm packages patched. Security fixes for
+# nested packages come from Dependabot security updates (repo setting), which
+# open their own PRs as soon as an advisory is published.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      patch-and-minor:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
