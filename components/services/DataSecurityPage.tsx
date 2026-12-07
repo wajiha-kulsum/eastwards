@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
-import { BODY, FOCUS, FramedPage, ON_TINT, PAD, TINT, TINT_HOVER, TwoTone } from "@/components/ui/framed";
+import { BODY, FOCUS, FramedPage, PAD, TINT, TINT_HOVER, TwoTone } from "@/components/ui/framed";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { ArrowMark } from "@/components/ui/ArrowMark";
 import { BlurFade } from "@/components/ui/blur-fade";
@@ -8,6 +8,7 @@ import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { PillarNav } from "@/components/responsibility/PillarNav";
 import { dataSecurity } from "@/lib/data-security";
 import { ARROW_NUDGE, DISPLAY_H2, PhotoHero } from "./PhotoHero";
+import { ProcessSteps } from "./ProcessSteps";
 import { RecordJourney } from "./RecordJourney";
 
 /* /services/data-security, the sibling of AI Security: same frame, hero and
@@ -99,7 +100,7 @@ export default function DataSecurityPage() {
         >
           <TwoTone id="services-heading" lead={services.lead} rest={services.rest} stack />
           <div className="mt-10 sm:mt-12">
-            <RecordJourney />
+            <RecordJourney items={services.items} example={services.example} />
           </div>
         </section>
 
@@ -142,27 +143,7 @@ export default function DataSecurityPage() {
           className={`scroll-mt-12 ${PAD} py-12 sm:py-16`}
         >
           <TwoTone id="process-heading" lead={process.lead} rest={process.rest} stack />
-          <ol className="mt-10 grid gap-4 sm:mt-12 lg:grid-cols-3 lg:grid-rows-[auto_auto_1fr_auto] lg:gap-x-6 lg:gap-y-0">
-            {process.steps.map((step, i) => (
-              <li key={step.title} className={`grid rounded-3xl p-6 sm:p-8 lg:row-span-4 lg:grid-rows-subgrid ${TINT}`}>
-                {/* how far along this step is: one arrow filled per step reached */}
-                <div aria-hidden="true" className="flex gap-1.5 text-primary">
-                  {process.steps.map((reached, n) => (
-                    <ArrowMark key={reached.title} className={`h-7 w-auto ${n <= i ? "[&_path]:fill-current" : "opacity-40"}`} />
-                  ))}
-                </div>
-                <h3 className="mt-8 text-[clamp(22px,1.9vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] text-ink lg:mt-12">
-                  {step.title}
-                </h3>
-                <p className={`mb-8 mt-3 max-w-[48ch] text-pretty text-small leading-[1.6] ${ON_TINT}`}>{step.body}</p>
-                {/* the result sits on its own surface, level across the three cards */}
-                <div className="rounded-2xl bg-page px-5 py-4">
-                  <p className="text-[15px] leading-[1.4] text-body">{process.resultLabel}</p>
-                  <p className="mt-1 text-balance text-small font-semibold leading-[1.4] text-ink">{step.result}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ProcessSteps steps={process.steps} resultLabel={process.resultLabel} />
         </section>
 
         <section id="assessment" aria-labelledby="assessment-heading" className={`scroll-mt-12 ${PAD} pb-6 pt-8`}>
