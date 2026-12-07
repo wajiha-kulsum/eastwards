@@ -1,7 +1,9 @@
 import { SECTION_LANE } from "@/components/ui/lane";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ServicePathsHome } from "@/components/ServicePaths";
+import { TwoToneWords } from "@/components/ui/Words";
 import { features } from "@/lib/content";
+import { reveal } from "@/lib/reveal";
 
 /* Home service band: the statement, then three buying paths instead of a
    drifting carousel. Every service is reachable without horizontal panning,
@@ -21,11 +23,11 @@ export function Features() {
   return (
     <section className={SECTION_LANE}>
       <div className="grid gap-6 xl:grid-cols-[46.5%_1fr] xl:gap-8">
-        <h2 className="max-w-[18ch] text-title font-semibold leading-[1.1] tracking-tight text-ink">
-          Modernize, secure, and support your IT.
+        <h2 data-words="view" className="max-w-[18ch] text-title font-semibold leading-[1.1] tracking-tight text-ink">
+          <TwoToneWords lead="Modernize, secure, and support your IT." />
         </h2>
 
-        <div>
+        <div {...reveal(2)}>
           <SectionLabel>{features.label}</SectionLabel>
           <div className="relative mt-2 flex max-w-[500px] gap-4">
             <DotMatrix />

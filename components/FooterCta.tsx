@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { contact, footer } from "@/lib/content";
+import { reveal } from "@/lib/reveal";
 
 /* The footer's closing call to action: one last way into an enquiry. Which
    pages skip it, or get the contact-page variant, is data in lib/content
@@ -20,7 +21,7 @@ export function FooterCta() {
   if (pathname === footer.ctaContact.path) {
     const { title, before, after } = footer.ctaContact;
     return (
-      <div className="mb-12 border-b border-white/10 pb-12 lg:mb-14 lg:pb-14">
+      <div {...reveal()} className="mb-12 border-b border-white/10 pb-12 lg:mb-14 lg:pb-14">
         <p className="max-w-[22ch] text-balance text-lead font-semibold tracking-[-0.02em] text-white">
           {title}
         </p>
@@ -40,13 +41,13 @@ export function FooterCta() {
 
   return (
     <div className="mb-12 grid gap-6 border-b border-white/10 pb-12 lg:mb-14 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:pb-14">
-      <div>
+      <div {...reveal()}>
         <p className="max-w-[22ch] text-balance text-lead font-semibold tracking-[-0.02em] text-white">
           {footer.cta.title}
         </p>
         <p className="mt-3 max-w-[60ch] text-pretty text-white/70">{footer.cta.body}</p>
       </div>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div {...reveal(3)} className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <PrimaryButton
           href="/contact"
           className="min-h-11 gap-2 px-6 text-small focus-visible:ring-offset-band lg:min-h-[52px] lg:px-7"

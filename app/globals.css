@@ -592,6 +592,11 @@ html[data-motion] .hero-photo {
     transform: scale(1.04);
   }
 }
+/* The same eastward draw for heroes without a photo (the dot field). No
+   zoom: the logo mark snaps to the field's dots by measuring it. */
+html[data-motion] .hero-wipe {
+  animation: ew-wipe var(--dur-scene) var(--ease-in-out) backwards;
+}
 
 /* Scroll-linked effects: lib/motion writes the variable, CSS moves */
 [data-slot="scroll-progress"] {
@@ -601,9 +606,10 @@ html[data-motion] .hero-photo {
   opacity: clamp(0.15, calc(0.15 + 0.85 * (var(--progress, 1) * var(--n) - var(--i))), 1);
 }
 
-/* If the setting changes after the page opened, show the final state */
-@media (prefers-reduced-motion: reduce) {
-  html[data-motion] :is([data-reveal], [data-seg], [data-reveal] p, .hero-photo) {
+/* If the setting changes after the page opened, show the final state. In
+   print too, or sections never scrolled to would print blank. */
+@media print, (prefers-reduced-motion: reduce) {
+  html[data-motion] :is([data-reveal], [data-seg], [data-reveal] p, .hero-photo, .hero-wipe) {
     opacity: 1 !important;
     animation: none !important;
   }
