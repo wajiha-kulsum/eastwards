@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ServicePage from "@/components/services/ServicePage";
 import AiSecurityPage from "@/components/services/AiSecurityPage";
 import ApplicationSecurityPage from "@/components/services/ApplicationSecurityPage";
+import CloudSecurityPage from "@/components/services/CloudSecurityPage";
 import DataSecurityPage from "@/components/services/DataSecurityPage";
 import { JsonLd } from "@/components/SeoJsonLd";
 import { features, servicePages } from "@/lib/content";
@@ -14,6 +15,7 @@ const services = servicePages;
 const OWN_PAGE: Record<string, () => React.ReactNode> = {
   "ai-security": AiSecurityPage,
   "application-security": ApplicationSecurityPage,
+  "cloud-security": CloudSecurityPage,
   "data-security": DataSecurityPage,
 };
 
