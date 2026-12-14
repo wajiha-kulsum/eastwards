@@ -228,7 +228,7 @@ export function PillarPage({ content }: { content: PillarPageContent }) {
               <div {...reveal(6)} className="mt-8">
                 <PrimaryButton
                   href={cta.action.href}
-                  className="group min-h-12 gap-2 px-7 text-small active:scale-[0.97]"
+                  className="group min-h-12 gap-2 px-5 text-small active:scale-[0.97] sm:px-7"
                 >
                   {cta.action.label}
                   <ArrowUpRight className={ARROW_NUDGE} aria-hidden="true" />

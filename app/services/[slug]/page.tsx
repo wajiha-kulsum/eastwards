@@ -8,6 +8,8 @@ import DataSecurityPage from "@/components/services/DataSecurityPage";
 import { JsonLd } from "@/components/SeoJsonLd";
 import { features, servicePages } from "@/lib/content";
 import { cloudSecurity } from "@/lib/cloud-security";
+import { governanceRiskCompliance } from "@/lib/governance-risk-compliance";
+import { identitySecurity } from "@/lib/identity-security";
 import { infrastructureSecurity } from "@/lib/infrastructure-security";
 import { threatMonitoring } from "@/lib/threat-monitoring";
 import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -20,6 +22,8 @@ const OWN_PAGE: Record<string, () => React.ReactNode> = {
   "application-security": ApplicationSecurityPage,
   "cloud-security": () => <PillarPage content={cloudSecurity} />,
   "data-security": DataSecurityPage,
+  "governance-risk-and-compliance": () => <PillarPage content={governanceRiskCompliance} />,
+  "identity-and-access-management": () => <PillarPage content={identitySecurity} />,
   "infrastructure-security": () => <PillarPage content={infrastructureSecurity} />,
   "threat-monitoring-incident-response": () => <PillarPage content={threatMonitoring} />,
 };
