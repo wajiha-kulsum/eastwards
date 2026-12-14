@@ -7,22 +7,56 @@ import { ArrowMark } from "@/components/ui/ArrowMark";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { PillarNav } from "@/components/responsibility/PillarNav";
-import { cloudSecurity } from "@/lib/cloud-security";
 import { ARROW_NUDGE, DISPLAY_H2, PhotoHero } from "./PhotoHero";
 import { ProcessSteps } from "./ProcessSteps";
 import { RecordJourney } from "./RecordJourney";
 import { reveal } from "@/lib/reveal";
 
-/* /services/cloud-security, a sibling of Data Security and Application
-   Security: same frame, hero, section bar and step cards. Its one idea is
-   one example cloud account whose settings change beside the four pillars.
-   Copy is data in lib/cloud-security.ts. */
+/* The service page Cloud Security, Threat Monitoring and Infrastructure
+   Security share, a sibling of Data Security and Application Security: same
+   frame, hero, section bar and step cards. Each page's one idea is its
+   example (a cloud account, an incident, an office) that changes beside the
+   pillars. Copy and photo crops are data in lib/<service>.ts. */
+
+type Link = { label: string; href: string };
+type Photo = { src: string; alt: string; /** Tailwind object position */ position: string };
+type Point = { title: string; body: string };
+
+export type PillarPageContent = {
+  hero: {
+    title: string;
+    highlight: string;
+    lede: string;
+    primary: Link;
+    secondary: Link;
+    aside: string;
+    image: Photo & { width: number; height: number };
+    /** gradient stops behind the headline, deeper for a lighter photo */
+    scrim: string;
+  };
+  overview: { lead: string; rest: string; points: readonly Point[]; image: Photo };
+  nav: { label: string; items: readonly { id: string; label: string }[]; action: Link };
+  approach: {
+    lead: string;
+    rest: string;
+    example: string;
+    items: Parameters<typeof RecordJourney>[0]["items"];
+  };
+  steps: {
+    lead: string;
+    rest: string;
+    resultLabel: string;
+    items: readonly { title: string; body: string; result: string }[];
+  };
+  benefits: { lead: string; rest: string; image: Photo; items: readonly Point[]; link: Link };
+  cta: { title: string; body: string; action: Link; image: Photo };
+};
 
 const ZOOM =
   "object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.03] motion-reduce:transition-none";
 
 // an arrow mark beside a short heading and its text, as on the sibling pages
-function Point({ title, body, i }: { title: string; body: string; i: number }) {
+function Point({ title, body, i }: Point & { i: number }) {
   return (
     <li {...reveal(i)} className="group flex gap-4">
       <ArrowMark className="mt-1 h-5 w-auto shrink-0 text-primary transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
@@ -34,8 +68,8 @@ function Point({ title, body, i }: { title: string; body: string; i: number }) {
   );
 }
 
-export default function CloudSecurityPage() {
-  const { hero, overview, nav, approach, steps, benefits, cta } = cloudSecurity;
+export function PillarPage({ content }: { content: PillarPageContent }) {
+  const { hero, overview, nav, approach, steps, benefits, cta } = content;
 
   return (
     <FramedPage>
@@ -46,8 +80,8 @@ export default function CloudSecurityPage() {
           image={hero.image}
           title={hero.title}
           highlight={hero.highlight}
-          position="object-[66%_50%] md:h-[672px] lg:h-auto lg:object-[50%_42%]"
-          scrim="from-black/90 via-black/55 via-45% to-transparent sm:via-black/65 sm:via-55% lg:from-black/85 lg:via-black/50 lg:via-35% lg:to-transparent lg:to-75%"
+          position={hero.image.position}
+          scrim={hero.scrim}
         />
         <BlurFade
           delay={0.9}
@@ -104,7 +138,7 @@ export default function CloudSecurityPage() {
             alt={overview.image.alt}
             fill
             sizes="(min-width: 1024px) 45vw, calc(100vw - 48px)"
-            className={`${ZOOM} object-[40%_50%]`}
+            className={`${ZOOM} ${overview.image.position}`}
           />
         </div>
       </section>
@@ -147,7 +181,7 @@ export default function CloudSecurityPage() {
                 alt={benefits.image.alt}
                 fill
                 sizes="(min-width: 1024px) 44vw, calc(100vw - 48px)"
-                className={`${ZOOM} object-[50%_12%]`}
+                className={`${ZOOM} ${benefits.image.position}`}
               />
             </div>
           </div>
@@ -174,7 +208,7 @@ export default function CloudSecurityPage() {
               alt={cta.image.alt}
               fill
               sizes="95vw"
-              className="-z-10 object-cover object-[75%_35%]"
+              className={`-z-10 object-cover ${cta.image.position}`}
             />
             <div
               aria-hidden="true"

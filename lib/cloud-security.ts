@@ -23,7 +23,10 @@ export const cloudSecurity = {
       width: 2511,
       height: 1671,
       alt: "A businesswoman working on her laptop in a bright office",
+      position: "object-[66%_50%] md:h-[672px] lg:h-auto lg:object-[50%_42%]",
     },
+    scrim:
+      "from-black/90 via-black/55 via-45% to-transparent sm:via-black/65 sm:via-55% lg:from-black/85 lg:via-black/50 lg:via-35% lg:to-transparent lg:to-75%",
   },
 
   overview: {
@@ -40,7 +43,11 @@ export const cloudSecurity = {
       },
     ],
     // 123RF image 189997239, Standard licence
-    image: { src: "/images/cloud-security-overview.jpg", alt: "A man working on his laptop from home" },
+    image: {
+      src: "/images/cloud-security-overview.jpg",
+      alt: "A man working on his laptop from home",
+      position: "object-[40%_50%]",
+    },
   },
 
   nav: {
@@ -179,7 +186,11 @@ export const cloudSecurity = {
     lead: "Key benefits for your business.",
     rest: "Security that keeps work moving.",
     // 123RF image 199856531, Standard licence
-    image: { src: "/images/cloud-security-benefits.jpg", alt: "A manager advising two colleagues in an office" },
+    image: {
+      src: "/images/cloud-security-benefits.jpg",
+      alt: "A manager advising two colleagues in an office",
+      position: "object-[50%_12%]",
+    },
     items: [
       {
         title: "Less downtime",
@@ -210,6 +221,10 @@ export const cloudSecurity = {
     body: "Book a Cloud Security Posture Review. We look at your sign ins, settings, data and backups, then show you the few changes that will protect you most.",
     action: { label: "Book your posture review", href: REVIEW },
     // 123RF image 192512886, Standard licence
-    image: { src: "/images/cloud-security-cta.jpg", alt: "Two colleagues working on a laptop together" },
+    image: {
+      src: "/images/cloud-security-cta.jpg",
+      alt: "Two colleagues working on a laptop together",
+      position: "object-[75%_35%]",
+    },
   },
 } as const;
