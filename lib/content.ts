@@ -741,110 +741,20 @@ export const servicePages: readonly ServicePageContent[] = [
     blocks: [],
   },
   {
+    /* rendered by its own page (components/services/PillarPage.tsx,
+       copy in lib/identity-security.ts); this entry keeps it in menus and metadata */
     slug: "identity-and-access-management",
     title: "Identity and Access Management",
-    lede: "A modern, robust identity ecosystem, agile IAM tailored to your needs.",
-    blocks: [
-      {
-        kind: "lead",
-        body: "Digital adoption and cloud computing facilitate evolution and business growth, but they also expose the firm to the potential risks of data breaches, insider threats, compliance, and service outage issues. Dealing with identity security requirements using traditional methods is risky when managing diverse identities. With Eastwards’ innovative and agile methods, you can transform your business, protect your identity ecosystem, and manage all identities associated with your firm.",
-      },
-      {
-        kind: "prose",
-        heading: "Solution",
-        paragraphs: [
-          "Eastwards IAM services provide a modern ecosystem with effective, reliable, robust, and scalable identity access management tailored to your needs. Eastwards helps prevent data breaches and facilitates integrated data delivery. Our team of experts curates tailored solutions, develops transformation roadmaps, and generates service outcomes by implementing AI/ML and integrating essential security intelligence and automation. Eastwards helps strengthen the firm’s identity security, ensuring regulatory compliance.",
-          "Eastwards’ best-in-class Azure Active Directory and Microsoft Entra ID Premium consulting services help minimize unauthorized access by assisting in configuring phishing-resistant passwordless credentials and managing external identities efficiently. Our IAM service helps businesses deploy a unified identity authentication mechanism, ensuring onboarding, offboarding, and segregation of responsibilities.",
-        ],
-      },
-      {
-        kind: "panels",
-        heading: "IAM Portfolio",
-        groups: [
-          {
-            title: "Workplace IAM",
-            body: "Eastwards helps businesses modernize identity management using identity intelligence. We help you design, configure greenfield/transform legacy setups, and integrate with business applications to secure sensitive data and minimize potential security breaches and data theft risks. Eastwards helps businesses align to the following regulatory compliance standards:",
-            items: [
-              { title: "Identity lifecycle management" },
-              { title: "Connector development & integration" },
-              { title: "Role-based access control" },
-              { title: "IAM governance" },
-            ],
-          },
-          {
-            title: "Authentication",
-            body: "Eastwards helps you integrate IAM into cloud security, deploying robust user access to cloud resources. We build a secure unified platform that supports identity protocols, geographical controls, and a Zero Trust security model by implementing the following services:",
-            items: [
-              { title: "Identity federation" },
-              { title: "Credential management" },
-              { title: "MFA/adaptive authentication" },
-            ],
-          },
-          {
-            title: "Privilege Access Management",
-            body: "Eastwards deploys, secures, manages, and audits privileged access across various devices of the platform by implementing the following services:",
-            items: [
-              { title: "Privilege account discovery" },
-              { title: "Solution design & configuration" },
-              { title: "Solution administration" },
-              { title: "Auditing & reporting" },
-            ],
-          },
-          {
-            title: "Customer IAM",
-            body: "Eastwards manages customer identity management solutions by using security aspects of IAM in conjunction with digital customer experiences and curating tailored integrations.",
-            items: [
-              { title: "User lifecycle management" },
-              { title: "Customer self-service" },
-              { title: "Third-party service integration" },
-              { title: "Consent & preference management" },
-            ],
-          },
-        ],
-      },
-    ],
+    lede: "Vendor neutral identity security for Singapore SMBs: passwordless sign ins, no standing admin rights, governed AI agents and NRIC free logins.",
+    blocks: [],
   },
   {
+    /* rendered by its own page (components/services/PillarPage.tsx,
+       copy in lib/governance-risk-compliance.ts); this entry keeps it in menus and metadata */
     slug: "governance-risk-and-compliance",
     title: "Governance Risk and Compliance",
-    lede: "Regulatory compliance and risk mitigation with Eastwards GRC services.",
-    blocks: [
-      {
-        kind: "lead",
-        body: "With ever-evolving technologies, security definitions are evolving at a disruptive pace. A robust governance, risk, and compliance (GRC) program helps firms maintain overall security and protect their data from advanced and evolving threats. The GRC security system helps organizations detect and mitigate potential threats, comply with essential regulatory standards, and protect IT infrastructure while maintaining stakeholders’ trust.",
-      },
-      {
-        kind: "prose",
-        heading: "Governance Risk and Compliance Services",
-        paragraphs: [
-          "With Eastwards’ comprehensive view of GRC, we understand that governance, risk management, and compliance are interrelated disciplines. We build integration between the security models and GRC systems to ensure the firm is aligned with the GRC framework to create a robust and cohesive system. Our diverse range of GRC services helps organizations improve their GRC postures. Our services include:",
-        ],
-      },
-      {
-        kind: "bullets",
-        items: [
-          "Cybersecurity strategy and roadmap",
-          "Policy development and management",
-          "IT security risk management and IT resiliency assessment",
-          "Regular technology assessments",
-          "Alignment with regulatory compliance requirements",
-          "Compliance consulting and internal audit",
-          "Third-party security posture & compliance",
-          "CISO as a Service",
-        ],
-      },
-      {
-        kind: "bullets",
-        heading: "Our USPs",
-        items: [
-          "Leading-edge GRC technology solutions to streamline processes and enhance efficiency",
-          "AI-driven solutions to enhance the effectiveness of the operations",
-          "Flexible service offerings tailored to meet unique customer needs",
-          "User-focused solutions to foster security awareness and spread awareness within the organizations",
-          "Firm grasp of the latest GRC trends and best practices",
-        ],
-      },
-    ],
+    lede: "Vendor neutral governance, risk and compliance for Singapore SMBs: AI governance, PDPA and CSA mark readiness, supplier risk and fractional CISO and DPO support.",
+    blocks: [],
   },
   {
     /* rendered by its own page (components/services/PillarPage.tsx,
