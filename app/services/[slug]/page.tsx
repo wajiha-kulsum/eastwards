@@ -23,7 +23,7 @@ const OWN_PAGE: Record<string, () => React.ReactNode> = {
   "cloud-security": () => <PillarPage content={cloudSecurity} />,
   "data-security": DataSecurityPage,
   "governance-risk-and-compliance": () => <PillarPage content={governanceRiskCompliance} />,
-  "identity-and-access-management": () => <PillarPage content={identitySecurity} />,
+  "identity-security": () => <PillarPage content={identitySecurity} />,
   "infrastructure-security": () => <PillarPage content={infrastructureSecurity} />,
   "threat-monitoring-incident-response": () => <PillarPage content={threatMonitoring} />,
 };

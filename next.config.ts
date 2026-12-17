@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
       destination: "https://eastwards.co/:path*",
       permanent: true,
     },
+    // The Identity Security page used to live at its old IAM address.
+    {
+      source: "/services/identity-and-access-management",
+      destination: "/services/identity-security",
+      permanent: true,
+    },
   ],
 };
 
