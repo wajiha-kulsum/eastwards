@@ -220,6 +220,10 @@ export const cloudSecurity = {
     title: "Know where your cloud stands.",
     body: "Book a Cloud Security Posture Review. We look at your sign ins, settings, data and backups, then show you the few changes that will protect you most.",
     action: { label: "Book your posture review", href: REVIEW },
+    whitepaper: {
+      label: "Download the whitepaper",
+      href: "/downloads/eastwards-cloud-security-whitepaper.pdf",
+    },
     // 123RF image 192512886, Standard licence
     image: {
       src: "/images/cloud-security-cta.jpg",

@@ -26,7 +26,7 @@ export const serviceGroups: readonly ServiceGroup[] = [
       "Modernize applications, platforms and delivery models around your business goals.",
     services: pick([
       "application-services",
-      "projects-professional-services",
+      "strategic-consulting-project-delivery",
       "quantum-computing",
     ]),
   },
@@ -36,7 +36,7 @@ export const serviceGroups: readonly ServiceGroup[] = [
     summary:
       "Keep workforces productive with device management, service desk and specialist talent.",
     services: pick([
-      "digital-support-services",
+      "managed-it-digital-workplace-support",
       "modern-device-management",
       "it-staffing-services",
     ]),

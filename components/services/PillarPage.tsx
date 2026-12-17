@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { FOCUS, FramedPage, PAD, TINT, TINT_HOVER, TwoTone } from "@/components/ui/framed";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { TwoToneWords } from "@/components/ui/Words";
@@ -49,7 +49,7 @@ export type PillarPageContent = {
     items: readonly { title: string; body: string; result: string }[];
   };
   benefits: { lead: string; rest: string; image: Photo; items: readonly Point[]; link: Link };
-  cta: { title: string; body: string; action: Link; image: Photo };
+  cta: { title: string; body: string; action: Link; whitepaper?: Link; image: Photo };
 };
 
 const ZOOM =
@@ -222,10 +222,10 @@ export function PillarPage({ content }: { content: PillarPageContent }) {
               >
                 <TwoToneWords lead={cta.title} />
               </h2>
-              <p {...reveal(4)} className="mt-5 max-w-[46ch] text-pretty text-[clamp(18px,1.4vw,21px)] leading-[1.55] text-white/90">
+              <p {...reveal(4)} className="mt-5 max-w-[46ch] text-pretty text-[clamp(18px,1.4vw,21px)] lg:max-xl:max-w-[38ch] leading-[1.55] text-white/90">
                 {cta.body}
               </p>
-              <div {...reveal(6)} className="mt-8">
+              <div {...reveal(6)} className="mt-8 flex flex-wrap items-center gap-3">
                 <PrimaryButton
                   href={cta.action.href}
                   className="group min-h-12 gap-2 px-5 text-small active:scale-[0.97] sm:px-7"
@@ -233,6 +233,19 @@ export function PillarPage({ content }: { content: PillarPageContent }) {
                   {cta.action.label}
                   <ArrowUpRight className={ARROW_NUDGE} aria-hidden="true" />
                 </PrimaryButton>
+                {cta.whitepaper ? (
+                <a
+                  href={cta.whitepaper.href}
+                  download
+                  className={`group inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-small font-semibold text-band transition-[background-color,transform] duration-200 hover:bg-white/85 active:scale-[0.97] ${FOCUS}`}
+                >
+                  {cta.whitepaper.label}
+                  <Download
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                ) : null}
               </div>
             </div>
           </div>

@@ -285,6 +285,10 @@ export const governanceRiskCompliance = {
     title: "Know where you stand.",
     body: "Book a GRC and AI Readiness Review: a 30 minute call on your AI use, PDPA duties and what your customers are asking for. We then show you the few changes that will matter most.",
     action: { label: "Book your readiness review", href: REVIEW },
+    whitepaper: {
+      label: "Download the whitepaper",
+      href: "/downloads/eastwards-grc-ai-governance-whitepaper.pdf",
+    },
     // 123RF image 186731786, Standard licence
     image: {
       src: "/images/grc-cta-desk.jpg",

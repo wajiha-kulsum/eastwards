@@ -240,6 +240,10 @@ export const identitySecurity = {
     title: "Know who can reach what.",
     body: "Book an Identity and Access Posture Review: a 30 minute call on your sign ins, admin rights, AI connections and NRIC use. We then show you the few changes that will protect you most.",
     action: { label: "Book your posture review", href: REVIEW },
+    whitepaper: {
+      label: "Download the whitepaper",
+      href: "/downloads/eastwards-identity-security-whitepaper.pdf",
+    },
     // 123RF image 171766726, Standard licence
     image: {
       src: "/images/identity-security-cta-laptop.jpg",

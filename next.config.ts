@@ -19,6 +19,17 @@ const nextConfig: NextConfig = {
       destination: "/services/identity-security",
       permanent: true,
     },
+    // Old addresses of the two pages renamed from the 2027 briefs.
+    {
+      source: "/services/projects-professional-services",
+      destination: "/services/strategic-consulting-project-delivery",
+      permanent: true,
+    },
+    {
+      source: "/services/digital-support-services",
+      destination: "/services/managed-it-digital-workplace-support",
+      permanent: true,
+    },
   ],
 };
 

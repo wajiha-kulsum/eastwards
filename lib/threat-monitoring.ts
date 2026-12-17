@@ -221,6 +221,10 @@ export const threatMonitoring = {
     title: "Know your plan before you need it.",
     body: "Book an Incident Readiness Review: a 30 minute call on what you can see today and how you would respond. We then show you the few changes that will matter most.",
     action: { label: "Book your readiness review", href: REVIEW },
+    whitepaper: {
+      label: "Download the whitepaper",
+      href: "/downloads/eastwards-threat-monitoring-incident-response-whitepaper.pdf",
+    },
     // 123RF image 162076557, Standard licence
     image: {
       src: "/images/threat-monitoring-cta.jpg",
