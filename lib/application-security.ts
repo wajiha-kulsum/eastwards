@@ -272,6 +272,10 @@ export const applicationSecurity = {
     title: "Find the gaps before your next security review.",
     body: "Book an AppSec and CI/CD Readiness Review. You will see where your pipeline stands, which gaps matter most to your buyers and regulators, and what to fix first.",
     action: { label: "Book your readiness review", href: REVIEW },
+    whitepaper: {
+      label: "Download the whitepaper",
+      href: "/downloads/eastwards-application-security-whitepaper.pdf",
+    },
     // 123RF image 184886419, Standard licence
     image: {
       src: "/images/appsec-cta.jpg",

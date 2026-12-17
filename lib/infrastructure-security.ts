@@ -263,6 +263,10 @@ export const infrastructureSecurity = {
     title: "Know how strong your foundations are.",
     body: "Book an Infrastructure Posture Review: a 30 minute call on your devices, networks, email and backups. We then show you the few changes that will protect you most.",
     action: { label: "Book your posture review", href: REVIEW },
+    whitepaper: {
+      label: "Download the whitepaper",
+      href: "/downloads/eastwards-infrastructure-security-whitepaper.pdf",
+    },
     // 123RF image 189651983, Standard licence
     image: {
       src: "/images/infrastructure-security-cta.jpg",
