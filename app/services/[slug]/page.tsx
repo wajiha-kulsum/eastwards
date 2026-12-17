@@ -11,6 +11,8 @@ import { cloudSecurity } from "@/lib/cloud-security";
 import { governanceRiskCompliance } from "@/lib/governance-risk-compliance";
 import { identitySecurity } from "@/lib/identity-security";
 import { infrastructureSecurity } from "@/lib/infrastructure-security";
+import { managedItSupport } from "@/lib/managed-it-support";
+import { strategicConsulting } from "@/lib/strategic-consulting";
 import { threatMonitoring } from "@/lib/threat-monitoring";
 import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -25,6 +27,8 @@ const OWN_PAGE: Record<string, () => React.ReactNode> = {
   "governance-risk-and-compliance": () => <PillarPage content={governanceRiskCompliance} />,
   "identity-security": () => <PillarPage content={identitySecurity} />,
   "infrastructure-security": () => <PillarPage content={infrastructureSecurity} />,
+  "managed-it-digital-workplace-support": () => <PillarPage content={managedItSupport} />,
+  "strategic-consulting-project-delivery": () => <PillarPage content={strategicConsulting} />,
   "threat-monitoring-incident-response": () => <PillarPage content={threatMonitoring} />,
 };
 

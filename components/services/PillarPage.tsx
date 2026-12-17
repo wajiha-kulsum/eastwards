@@ -49,7 +49,7 @@ export type PillarPageContent = {
     items: readonly { title: string; body: string; result: string }[];
   };
   benefits: { lead: string; rest: string; image: Photo; items: readonly Point[]; link: Link };
-  cta: { title: string; body: string; action: Link; whitepaper: Link; image: Photo };
+  cta: { title: string; body: string; action: Link; whitepaper?: Link; image: Photo };
 };
 
 const ZOOM =
@@ -222,7 +222,7 @@ export function PillarPage({ content }: { content: PillarPageContent }) {
               >
                 <TwoToneWords lead={cta.title} />
               </h2>
-              <p {...reveal(4)} className="mt-5 max-w-[46ch] text-pretty text-[clamp(18px,1.4vw,21px)] leading-[1.55] text-white/90">
+              <p {...reveal(4)} className="mt-5 max-w-[46ch] text-pretty text-[clamp(18px,1.4vw,21px)] lg:max-xl:max-w-[38ch] leading-[1.55] text-white/90">
                 {cta.body}
               </p>
               <div {...reveal(6)} className="mt-8 flex flex-wrap items-center gap-3">
@@ -233,6 +233,7 @@ export function PillarPage({ content }: { content: PillarPageContent }) {
                   {cta.action.label}
                   <ArrowUpRight className={ARROW_NUDGE} aria-hidden="true" />
                 </PrimaryButton>
+                {cta.whitepaper ? (
                 <a
                   href={cta.whitepaper.href}
                   download
@@ -244,6 +245,7 @@ export function PillarPage({ content }: { content: PillarPageContent }) {
                     aria-hidden="true"
                   />
                 </a>
+                ) : null}
               </div>
             </div>
           </div>

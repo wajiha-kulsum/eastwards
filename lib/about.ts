@@ -116,8 +116,8 @@ export const about = {
         short: "Delivery",
         items: [
           {
-            title: "Projects & Professional Services",
-            body: "Program management and solution architecture to ensure projects land on time and on budget.",
+            title: "Strategic Consulting & Project Delivery",
+            body: "Vendor neutral advice, programme management and delivery, from the first assessment to adoption.",
             // 123RF image 117980276, Standard licence
             image: { src: "/images/about-projects.jpg", alt: "A project team working together at an office desk" },
           },
@@ -128,8 +128,8 @@ export const about = {
             image: { src: "/images/about-staffing.jpg", alt: "An applicant shaking hands with a hiring manager after an interview" },
           },
           {
-            title: "Digital Support Services",
-            body: "24/7 managed services and UX operations to keep systems reliable and user experiences consistent.",
+            title: "Managed IT & Digital Workplace Support",
+            body: "AI self service, proactive device monitoring and a 24/7 remote service desk for hybrid teams.",
             // 123RF image 214474664, Standard licence
             image: { src: "/images/about-support.jpg", alt: "Support staff wearing headsets helping a customer at a screen" },
           },

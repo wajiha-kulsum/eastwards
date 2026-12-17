@@ -140,7 +140,8 @@ export const contact = {
       "Modern Device Management",
       "Cybersecurity",
       "IT Staffing Services",
-      "Projects & Professional",
+      "Consulting & Project Delivery",
+      "Managed IT & Support",
       "Other",
     ],
     // the link opens the visitor's mail app with their message filled in
@@ -343,64 +344,12 @@ export const servicePages: readonly ServicePageContent[] = [
     ],
   },
   {
-    slug: "digital-support-services",
-    title: "Digital Support Services",
-    lede: "Rapid resolution and seamless operations for a workforce without constraints.",
-    blocks: [
-      {
-        kind: "lead",
-        body: "Eastwards believes in rapid resolution and seamless business operations. Our digital support services help businesses meet their employees worldwide without any constraints by implementing the two-tier approach: service desk and remote resolution.",
-      },
-      {
-        kind: "prose",
-        paragraphs: [
-          "Interactions with technology play a vital role in the current workforce scenarios to drive better results with digital transformation initiatives. With digital support services, you can assist your employees and provide rapid resolutions within an instant, regardless of their work location.",
-          "Every business that operates with the help of IT infrastructure deals with a diverse range of issues on a day-to-day basis, which requires a wide range of skills. Few people prefer the support team’s assistance, whereas the rest need a quick chat or basic guidance. Eastwards prioritizes businesses’ unique needs and preferences and offers a wide range of support services.",
-        ],
-      },
-      {
-        kind: "prose",
-        heading: "Supporting Your Workforce and Digital Transformation Journey",
-        paragraphs: [
-          "We help businesses improve their growth, scalability, and flexibility in the workforce with our digital support services; we aim to enhance employee interactions and experience. Eastwards aims to exceed client expectations by driving better outcomes.",
-          "By using experience analytics based on various parameters, integrated with AI/ML, we continue to enhance our support services and workforce management, while implementing the latest technologies and prioritizing the client’s targets.",
-        ],
-      },
-      {
-        kind: "bullets",
-        heading: "Our Digital Support Services include",
-        items: [
-          "24×7 two-tier support services",
-          "Worldwide delivery locations",
-          "Multi-lingual support and multi-channel engagement (voice, text, chat, web, email)",
-          "On-demand support regardless of employee work location",
-          "Hybrid and remote workforce support",
-        ],
-      },
-      {
-        kind: "prose",
-        paragraphs: [
-          "Eastwards facilitates resource optimization and cost effectiveness by integrating automated AI-assisted help along with our team of experts.",
-        ],
-      },
-      {
-        kind: "bullets",
-        heading: "We drive better results by including the following approaches",
-        items: [
-          "Proactive error resolution and increased first-contact resolution",
-          "Reduced time to incident resolution and support costs",
-          "Enhanced user efficiency and customer experience",
-          "Reduced deskside dispatches",
-          "Implementation of self-help and self-service",
-        ],
-      },
-      {
-        kind: "prose",
-        paragraphs: [
-          "Our customer-centric approach ensures that our Digital Support Services align with the client’s digital transformation goals while improving employee productivity and overall work satisfaction.",
-        ],
-      },
-    ],
+    /* rendered by its own page (components/services/PillarPage.tsx,
+       copy in lib/managed-it-support.ts); this entry keeps it in menus and metadata */
+    slug: "managed-it-digital-workplace-support",
+    title: "Managed IT & Digital Workplace Support",
+    lede: "Vendor neutral service desk and remote support for hybrid teams: AI self service, proactive device monitoring and a help desk that verifies before it resets.",
+    blocks: [],
   },
   {
     slug: "it-staffing-services",
@@ -460,76 +409,12 @@ export const servicePages: readonly ServicePageContent[] = [
     ],
   },
   {
-    slug: "projects-professional-services",
-    title: "Projects & Professional Services",
-    lede: "Roadmaps aligned with your digital transformation goals, and the best ROI.",
-    blocks: [
-      {
-        kind: "lead",
-        body: "Eastwards Projects and Professional Services consultants help businesses curate the roadmap aligned with the client’s digital transformation goals and for the best return on investment (ROI). Our services include:",
-      },
-      {
-        kind: "bullets",
-        heading: "What we help with",
-        items: [
-          "Address performance issues",
-          "Migrate to modern device management",
-          "Migrate to the cloud environment",
-          "Implement and integrate the latest IT advancements",
-          "Develop a mature IT service management (ITSM)",
-          "Optimize the enterprise network",
-          "Assess the existing security models and strategize for improvements",
-        ],
-      },
-      {
-        kind: "prose",
-        paragraphs: [
-          "Eastwards’ team of experts has real-world, multi-industry experience and has worked with our partners such as Amazon, Cisco, and Google. We provide vendor-neutral consulting services to help businesses identify and implement the security models and solutions most compatible with their digital transformation goals.",
-        ],
-      },
-      {
-        kind: "prose",
-        heading: "Projects",
-        paragraphs: [
-          "Eastwards Project Management Office delivers ROIs for clients by implementing a holistic approach and ensuring the project’s success. Our services are designed to implement the industry’s best practices and align with regulatory standards. Our services include:",
-        ],
-      },
-      {
-        kind: "bullets",
-        heading: "Focus areas",
-        items: [
-          "Minimize security risk and optimize end-user digital experience",
-          "Reduce business impact and user downtime",
-          "Assess workplace culture and prioritize unique business needs",
-          "Drive user adoption",
-        ],
-      },
-      {
-        kind: "prose",
-        paragraphs: [
-          "We aim to address potential security risks and threats by assessing each client project based on the industry’s best practices to enhance the client’s security landscape. With our extensive experience and advanced technology, we help businesses achieve their digital transformation goals.",
-        ],
-      },
-      {
-        kind: "prose",
-        heading: "Professional Services",
-        paragraphs: [
-          "Professional services help businesses achieve the desired outcomes. Eastwards professional services assist clients in implementing advanced technology and user-centric transformative solutions to provide an exceptional digital experience.",
-          "Eastwards’ proven industrial experience and long-standing partner relationships help build rapport with client teams, and our subject matter experts offer vendor-neutral solutions to translate client needs into solutions.",
-        ],
-      },
-      {
-        kind: "bullets",
-        heading: "Our services are made up of the following four distinct areas",
-        items: ["Assess", "Design", "Strategize", "Implement"],
-      },
-      {
-        kind: "prose",
-        paragraphs: [
-          "Our practical and secure digital experience implements progressive solutions, generates tangible business value, and delivers anticipated adoption and ROI.",
-        ],
-      },
-    ],
+    /* rendered by its own page (components/services/PillarPage.tsx,
+       copy in lib/strategic-consulting.ts); this entry keeps it in menus and metadata */
+    slug: "strategic-consulting-project-delivery",
+    title: "Strategic Consulting & Project Delivery",
+    lede: "Vendor neutral technology consulting for Singapore SMEs: AI, cloud, security and workplace roadmaps tied to business outcomes, then delivered and adopted.",
+    blocks: [],
   },
   {
     slug: "quantum-computing",
