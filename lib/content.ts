@@ -743,8 +743,8 @@ export const servicePages: readonly ServicePageContent[] = [
   {
     /* rendered by its own page (components/services/PillarPage.tsx,
        copy in lib/identity-security.ts); this entry keeps it in menus and metadata */
-    slug: "identity-and-access-management",
-    title: "Identity and Access Management",
+    slug: "identity-security",
+    title: "Identity Security",
     lede: "Vendor neutral identity security for Singapore SMBs: passwordless sign ins, no standing admin rights, governed AI agents and NRIC free logins.",
     blocks: [],
   },

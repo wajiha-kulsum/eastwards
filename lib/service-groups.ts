@@ -49,7 +49,7 @@ export const serviceGroups: readonly ServiceGroup[] = [
     services: pick([
       "threat-monitoring-incident-response",
       "infrastructure-security",
-      "identity-and-access-management",
+      "identity-security",
       "governance-risk-and-compliance",
       "cloud-security",
       "application-security",

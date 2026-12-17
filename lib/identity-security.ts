@@ -1,4 +1,4 @@
-/* Copy for /services/identity-and-access-management, from the client's 2027
+/* Copy for /services/identity-security, from the client's 2027
    Identity Security brief. Plain words, no dashes, no prices and no company
    certifications or vendor partnerships. Microsoft Entra ID, never its retired
    name. NRIC wording (PDPC stepping up enforcement from 1 January 2027) and

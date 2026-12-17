@@ -278,7 +278,7 @@ export const governanceRiskCompliance = {
         body: "We are not partnered with any GRC software vendor or cloud provider, and we do not offer penetration testing or managed SOC services. Our advice fits your setup and budget.",
       },
     ],
-    link: { label: "See Identity Security", href: "/services/identity-and-access-management" },
+    link: { label: "See Identity Security", href: "/services/identity-security" },
   },
 
   cta: {
